@@ -23,7 +23,7 @@ leurs chiffres ne changent pas d'une version à l'autre (service juste
 | Version | Changement | Fiche attendue parmi les passages lus | Réponse donnée, quand une fiche répond | Source de la réponse parmi les fiches attendues | Temps moyen | Décision |
 |---|---|---|---|---|---|---|
 | v0 | première version : « la question administrative, en une phrase » | 39/55 | 7/55 | 6/7 | 17,3 s | référence |
-| v1 | une seule question principale, 25 mots au plus, sans mise en forme, rien d'ajouté ; drapeau « autres questions » (alerte pour l'agent) | **44/55** | **11/55** | **11/11** | 16,4 s | **retenue, gelée** |
+| v1 | une seule question principale, 25 mots au plus, sans mise en forme, rien d'ajouté ; drapeau « autres questions » (alerte pour l'agent d'accueil) | **44/55** | **11/55** | **11/11** | 16,4 s | **retenue, gelée** |
 | v2 | v1 resserrée : 20 mots au plus, pas de « et », aucune précision inventée | 39/55 | 10/55 | 7/10 | 16,3 s | écartée : des questions trop courtes perdent le contexte |
 
 En v0, les questions faisaient 35 mots en moyenne et en enchaînaient
