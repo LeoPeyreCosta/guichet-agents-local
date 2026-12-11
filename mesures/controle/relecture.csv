@@ -1,5 +1,5 @@
 id;verdict;commentaire;attendu;question;reponse;source;brouillon
-c-001;a_completer;;"Le renouvellement est possible dès l'année qui précède la date d'expiration, donc dès maintenant ; il est gratuit sur présentation de l'ancienne carte ; dépôt, en général sur rendez-vous, dans une mairie équipée d'une station d'enregistrement, avec une photo de moins de 6 mois et un justificatif de domicile de moins d'un an.";Puis-je renouveler ma carte d'identité avant son expiration le 14 mai 2027 ?;;;"Madame, Monsieur,
+c-001;a_completer;Question sans réponse : renouvellement possible dès maintenant (année précédant l'expiration) et gratuit sur présentation de l'ancienne carte (F21089).;"Le renouvellement est possible dès l'année qui précède la date d'expiration, donc dès maintenant ; il est gratuit sur présentation de l'ancienne carte ; dépôt, en général sur rendez-vous, dans une mairie équipée d'une station d'enregistrement, avec une photo de moins de 6 mois et un justificatif de domicile de moins d'un an.";Puis-je renouveler ma carte d'identité avant son expiration le 14 mai 2027 ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « État civil et citoyenneté ».
 
@@ -8,7 +8,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-002;a_completer;;"La première carte d'identité d'un mineur est gratuite ; l'enfant et son représentant légal doivent se présenter ensemble au guichet d'une mairie équipée (avant 12 ans, pas de prise d'empreintes, le parent signe) avec une photo, la pièce d'identité et un justificatif de domicile du parent, et un acte de naissance si l'état civil du lieu de naissance n'est pas dématérialisé.";Comment faire une première demande de carte d'identité pour une enfant de 11 ans née en France pour un voyage à l'étranger ?;;;"Madame, Monsieur,
+c-002;a_completer;Questions sans réponse : l'enfant doit venir avec son représentant légal, et la carte d'identité d'un mineur est gratuite (F1342).;"La première carte d'identité d'un mineur est gratuite ; l'enfant et son représentant légal doivent se présenter ensemble au guichet d'une mairie équipée (avant 12 ans, pas de prise d'empreintes, le parent signe) avec une photo, la pièce d'identité et un justificatif de domicile du parent, et un acte de naissance si l'état civil du lieu de naissance n'est pas dématérialisé.";Comment faire une première demande de carte d'identité pour une enfant de 11 ans née en France pour un voyage à l'étranger ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « État civil et citoyenneté ».
 
@@ -17,7 +17,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-003;a_completer;;"Un passeport temporaire valable 1 an peut être délivré en urgence, à titre exceptionnel, pour un motif médical ou humanitaire comme la maladie grave d'un parent ; se renseigner d'abord à la mairie, la demande se faisant selon le département en préfecture, sous-préfecture ou mairie, avec la carte d'identité, un justificatif de domicile, une photo, un timbre fiscal de 30 € et le justificatif de l'urgence (attestation d'hospitalisation).";Comment obtenir un passeport en urgence après un vol et une plainte pour départ immédiat à l'étranger ?;;;"Madame, Monsieur,
+c-003;a_completer;Urgent et sans réponse : passeport temporaire possible pour motif humanitaire (père hospitalisé), timbre de 30 €, justificatif de l'urgence (F1373).;"Un passeport temporaire valable 1 an peut être délivré en urgence, à titre exceptionnel, pour un motif médical ou humanitaire comme la maladie grave d'un parent ; se renseigner d'abord à la mairie, la demande se faisant selon le département en préfecture, sous-préfecture ou mairie, avec la carte d'identité, un justificatif de domicile, une photo, un timbre fiscal de 30 € et le justificatif de l'urgence (attestation d'hospitalisation).";Comment obtenir un passeport en urgence après un vol et une plainte pour départ immédiat à l'étranger ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « État civil et citoyenneté ».
 
@@ -26,7 +26,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-004;a_completer;;"En cas de perte, si l'on refait le passeport tout de suite, la déclaration de perte se remplit lors du dépôt du dossier dans une mairie équipée (pas besoin de passer d'abord par la gendarmerie) ; pour un mineur de 15 à 17 ans, le timbre fiscal coûte 42 €.";Mon fils mineur de 16 ans né en France doit faire une déclaration de perte de passeport pour un renouvellement urgent en avril aux États-Unis, quel est le coût et la démarche ?;;;"Madame, Monsieur,
+c-004;a_completer;"Sans réponse : déclaration de perte remplie en mairie au dépôt, sans passer par la gendarmerie ; timbre de 42 € à 16 ans (F21244).";"En cas de perte, si l'on refait le passeport tout de suite, la déclaration de perte se remplit lors du dépôt du dossier dans une mairie équipée (pas besoin de passer d'abord par la gendarmerie) ; pour un mineur de 15 à 17 ans, le timbre fiscal coûte 42 €.";Mon fils mineur de 16 ans né en France doit faire une déclaration de perte de passeport pour un renouvellement urgent en avril aux États-Unis, quel est le coût et la démarche ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « État civil et citoyenneté ».
 
@@ -35,7 +35,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-005;a_completer;;"Il s'agit d'une copie intégrale ou d'un extrait avec filiation de l'acte de naissance ; la demande est gratuite et se fait en ligne, par courrier ou sur place auprès de la mairie du lieu de naissance (Béziers), pas auprès de celle du domicile.";Puis-je obtenir mon acte de naissance avec filiation à Valcroze, né à Béziers, et quel est le coût ?;;;"Madame, Monsieur,
+c-005;a_completer;Questions sans réponse : copie intégrale ou extrait avec filiation, gratuit, à demander à la mairie de Béziers, pas à Valcroze (F1427).;"Il s'agit d'une copie intégrale ou d'un extrait avec filiation de l'acte de naissance ; la demande est gratuite et se fait en ligne, par courrier ou sur place auprès de la mairie du lieu de naissance (Béziers), pas auprès de celle du domicile.";Puis-je obtenir mon acte de naissance avec filiation à Valcroze, né à Béziers, et quel est le coût ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « État civil et citoyenneté ».
 
@@ -44,7 +44,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-006;a_completer;;"Un parent séparé qui n'a pas le livret peut demander un second livret de famille à la mairie de sa résidence ; pour un couple non marié, il présente sa pièce d'identité, explique son intérêt à avoir son propre livret et fournit un justificatif de la séparation (domiciles séparés, attestations de témoins, attestation de l'autre parent…).";Comment obtenir une copie du livret de famille en tant que père non marié sans en avoir la garde ?;;;"Madame, Monsieur,
+c-006;a_completer;Question sans réponse : second livret de famille possible, gratuit, avec pièce d'identité, motif et justificatif de la séparation (F11996).;"Un parent séparé qui n'a pas le livret peut demander un second livret de famille à la mairie de sa résidence ; pour un couple non marié, il présente sa pièce d'identité, explique son intérêt à avoir son propre livret et fournit un justificatif de la séparation (domiciles séparés, attestations de témoins, attestation de l'autre parent…).";Comment obtenir une copie du livret de famille en tant que père non marié sans en avoir la garde ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « État civil et citoyenneté ».
 
@@ -53,7 +53,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-007;a_completer;;"Les témoins peuvent être changés jusqu'à la célébration ; un témoin peut être étranger et assisté d'un interprète, mais il doit avoir au moins 18 ans (ou être émancipé), donc le frère de 17 ans ne peut pas l'être ; il faut transmettre les nom, prénoms, date et lieu de naissance, profession, domicile et une copie de la pièce d'identité du nouveau témoin, qui présentera l'original le jour du mariage.";Un mineur de 17 ans peut-il signer à la place d'un témoin de mariage ?;;;"Madame, Monsieur,
+c-007;a_completer;"Urgent (mariage samedi) et sans réponse : cousine étrangère possible avec interprète ; frère de 17 ans exclu, 18 ans minimum (F1248).";"Les témoins peuvent être changés jusqu'à la célébration ; un témoin peut être étranger et assisté d'un interprète, mais il doit avoir au moins 18 ans (ou être émancipé), donc le frère de 17 ans ne peut pas l'être ; il faut transmettre les nom, prénoms, date et lieu de naissance, profession, domicile et une copie de la pièce d'identité du nouveau témoin, qui présentera l'original le jour du mariage.";Un mineur de 17 ans peut-il signer à la place d'un témoin de mariage ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « État civil et citoyenneté ».
 
@@ -62,7 +62,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-008;a_completer;;"Le notaire n'est pas obligatoire : le Pacs peut être enregistré gratuitement à la mairie de la résidence commune, en présence des deux partenaires ; avec un notaire, la rédaction coûte 101,41 € TTC plus 125 € de droit d'enregistrement.";Peut-on se pacser sans notaire et à la mairie ?;;F1618;"Madame, Monsieur,
+c-008;a_completer;"Question sans réponse : notaire non obligatoire, Pacs enregistré gratuitement en mairie (F1618) ; chez le notaire, 101,41 € plus 125 € (F21539).";"Le notaire n'est pas obligatoire : le Pacs peut être enregistré gratuitement à la mairie de la résidence commune, en présence des deux partenaires ; avec un notaire, la rédaction coûte 101,41 € TTC plus 125 € de droit d'enregistrement.";Peut-on se pacser sans notaire et à la mairie ?;;F1618;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « État civil et citoyenneté ».
 
@@ -71,7 +71,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-009;a_completer;;"La procuration ne se fait pas en mairie : il faut la demander en ligne sur Maprocuration puis se présenter avec une pièce d'identité dans un commissariat ou une gendarmerie (ou remplir le formulaire sur place au commissariat, à la gendarmerie ou au tribunal judiciaire), le plus tôt possible pour que la mairie la reçoive à temps ; aucun justificatif d'absence n'est demandé et la mandataire votera au bureau de vote de sa mère.";Puis-je faire une procuration pour ma fille mineure à Valcroze cet après-midi avant mon départ pour Lille ? Quels documents faut-il apporter ?;;F1342;"Madame, Monsieur,
+c-009;a_completer;Urgent et sans réponse : la procuration ne se fait pas en mairie, mais sur Maprocuration puis au commissariat ou à la gendarmerie (F1604).;"La procuration ne se fait pas en mairie : il faut la demander en ligne sur Maprocuration puis se présenter avec une pièce d'identité dans un commissariat ou une gendarmerie (ou remplir le formulaire sur place au commissariat, à la gendarmerie ou au tribunal judiciaire), le plus tôt possible pour que la mairie la reçoive à temps ; aucun justificatif d'absence n'est demandé et la mandataire votera au bureau de vote de sa mère.";Puis-je faire une procuration pour ma fille mineure à Valcroze cet après-midi avant mon départ pour Lille ? Quels documents faut-il apporter ?;;F1342;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « État civil et citoyenneté ».
 
@@ -80,7 +80,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-010;a_completer;;"Après un déménagement dans une autre commune, il faut s'inscrire sur la liste électorale de Valcroze au plus tard le 12 mars 2027 pour voter à la présidentielle, en ligne, sur place ou par courrier, avec un justificatif d'identité et un justificatif de domicile de moins de 3 mois ; le lampadaire est à transmettre aux services techniques.";Comment s'inscrire sur les listes électorales pour voter en 2027 après un déménagement récent ?;;;"Madame, Monsieur,
+c-010;a_completer;"Question sans réponse : inscription au plus tard le 12 mars 2027, justificatifs d'identité et de domicile (F1372) ; lampadaire à transmettre à la Voirie.";"Après un déménagement dans une autre commune, il faut s'inscrire sur la liste électorale de Valcroze au plus tard le 12 mars 2027 pour voter à la présidentielle, en ligne, sur place ou par courrier, avec un justificatif d'identité et un justificatif de domicile de moins de 3 mois ; le lampadaire est à transmettre aux services techniques.";Comment s'inscrire sur les listes électorales pour voter en 2027 après un déménagement récent ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « État civil et citoyenneté ».
 
@@ -89,7 +89,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-011;a_completer;;"Le recensement est obligatoire et devait être fait dans les 3 mois suivant les 16 ans ; en cas de retard il faut le faire au plus vite, en ligne ou à la mairie du domicile avec la carte d'identité et le livret de famille (un parent peut le faire à sa place avant 18 ans) ; l'attestation de recensement est indispensable pour s'inscrire au bac avant 18 ans.";Comment faire pour se faire recenser à 16 ans après avoir oublié la démarche ?;;F871;"Madame, Monsieur,
+c-011;a_completer;"Questions sans réponse : se faire recenser au plus vite, en ligne ou en mairie ; attestation indispensable pour le bac avant 18 ans (F870).";"Le recensement est obligatoire et devait être fait dans les 3 mois suivant les 16 ans ; en cas de retard il faut le faire au plus vite, en ligne ou à la mairie du domicile avec la carte d'identité et le livret de famille (un parent peut le faire à sa place avant 18 ans) ; l'attestation de recensement est indispensable pour s'inscrire au bac avant 18 ans.";Comment faire pour se faire recenser à 16 ans après avoir oublié la démarche ?;;F871;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « État civil et citoyenneté ».
 
@@ -98,7 +98,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-012;a_completer;;"Le document est l'attestation d'accueil, à demander à la mairie (souvent sur rendez-vous) avant la demande de visa ; elle coûte 30 € en timbre fiscal ; il faut fournir pièce d'identité, bail et quittances, justificatifs de domicile et de ressources, éléments sur la capacité d'accueil du logement et le numéro de passeport des visiteurs ; une assurance couvrant au moins 30 000 € de soins est exigée.";Comment obtenir un certificat d'hébergement pour mes parents en visite de trois semaines dans un logement locatif de 90 m² ?;;;"Madame, Monsieur,
+c-012;a_completer;Question sans réponse : c'est l'attestation d'accueil, 30 € en timbre fiscal, dossier déposé en mairie, souvent sur rendez-vous (F2191).;"Le document est l'attestation d'accueil, à demander à la mairie (souvent sur rendez-vous) avant la demande de visa ; elle coûte 30 € en timbre fiscal ; il faut fournir pièce d'identité, bail et quittances, justificatifs de domicile et de ressources, éléments sur la capacité d'accueil du logement et le numéro de passeport des visiteurs ; une assurance couvrant au moins 30 000 € de soins est exigée.";Comment obtenir un certificat d'hébergement pour mes parents en visite de trois semaines dans un logement locatif de 90 m² ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « État civil et citoyenneté ».
 
@@ -107,7 +107,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-013;a_completer;;"Pour un décès à domicile, toute personne majeure, de préférence un proche, déclare le décès à la mairie de la commune du décès ; il n'y a pas de délai légal mais il faut le faire dès que possible, avec sa pièce d'identité et un document sur l'identité du défunt (livret de famille, pièce d'identité ou acte de naissance) ; la mairie établit ensuite l'acte de décès.";Dois-je déclarer le décès de mon père de 82 ans aujourd'hui même et quels documents apporter ?;;F909;"Madame, Monsieur,
+c-013;a_completer;"Questions sans réponse : aucun délai légal pour un décès à domicile ; apporter sa pièce d'identité et un document d'identité du défunt (F909).";"Pour un décès à domicile, toute personne majeure, de préférence un proche, déclare le décès à la mairie de la commune du décès ; il n'y a pas de délai légal mais il faut le faire dès que possible, avec sa pièce d'identité et un document sur l'identité du défunt (livret de famille, pièce d'identité ou acte de naissance) ; la mairie établit ensuite l'acte de décès.";Dois-je déclarer le décès de mon père de 82 ans aujourd'hui même et quels documents apporter ?;;F909;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « État civil et citoyenneté ».
 
@@ -116,7 +116,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-014;;;"Le renouvellement anticipé n'est pas possible : en tant qu'héritière, elle pourra le demander à la mairie dans les 2 ans suivant l'échéance, au tarif alors en vigueur ; sans renouvellement, la commune peut reprendre la concession à l'issue de ce délai de 2 ans.";Puis-je renouveler la concession d'un caveau familial de 30 ans pour une personne majeure de plus de 60 ans, sans délai imposé ?;"Non, vous ne pouvez pas renouveler la concession avec un délai imposé.
+c-014;a_completer;"Fond juste (F31001 : pas de renouvellement anticipé, demande dans les 2 ans après l'échéance), mais 1re phrase confuse ; reprise possible ensuite non mentionnée.";"Le renouvellement anticipé n'est pas possible : en tant qu'héritière, elle pourra le demander à la mairie dans les 2 ans suivant l'échéance, au tarif alors en vigueur ; sans renouvellement, la commune peut reprendre la concession à l'issue de ce délai de 2 ans.";Puis-je renouveler la concession d'un caveau familial de 30 ans pour une personne majeure de plus de 60 ans, sans délai imposé ?;"Non, vous ne pouvez pas renouveler la concession avec un délai imposé.
 
 Le renouvellement doit être effectué dans les 2 ans suivant l'échéance de la concession.";F31001;"Madame, Monsieur,
 
@@ -131,7 +131,7 @@ Source : service-public.gouv.fr, fiche « Qu'est-ce qu'une concession funéraire
 Cordialement,
 
 Le service relations aux usagers"
-c-015;a_completer;;"Le père non marié doit reconnaître l'enfant pour établir la filiation ; la reconnaissance peut se faire dès avant la naissance dans n'importe quelle mairie, quel que soit le lieu de naissance, avec un justificatif d'identité et un justificatif de domicile de moins de 3 mois (les deux parents présents s'ils veulent reconnaître l'enfant ensemble).";Comment reconnaître un enfant né en France dont je ne suis pas marié avec sa mère avant sa naissance ?;;;"Madame, Monsieur,
+c-015;a_completer;Question sans réponse : reconnaissance possible avant la naissance dans n'importe quelle mairie, avec justificatifs d'identité et de domicile (F887).;"Le père non marié doit reconnaître l'enfant pour établir la filiation ; la reconnaissance peut se faire dès avant la naissance dans n'importe quelle mairie, quel que soit le lieu de naissance, avec un justificatif d'identité et un justificatif de domicile de moins de 3 mois (les deux parents présents s'ils veulent reconnaître l'enfant ensemble).";Comment reconnaître un enfant né en France dont je ne suis pas marié avec sa mère avant sa naissance ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « État civil et citoyenneté ».
 
@@ -140,7 +140,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-016;a_completer;;Une faute d'orthographe dans le nom est une erreur matérielle : la demande de rectification (papier libre ou cerfa n°11531) se fait auprès de la mairie qui a établi l'acte, ici Valcroze, avec une copie intégrale de moins de 3 mois de l'acte à corriger, un acte sans erreur ou un document justifiant la rectification (acte de naissance du père, par exemple) et une copie de sa pièce d'identité.;Comment corriger une erreur sur un acte de naissance (nom sans accent) pour une personne née en France en 1962 ?;;;"Madame, Monsieur,
+c-016;a_completer;Question sans réponse : erreur matérielle, rectification demandée à la mairie qui a établi l'acte, Valcroze, avec les pièces prévues (F1177).;Une faute d'orthographe dans le nom est une erreur matérielle : la demande de rectification (papier libre ou cerfa n°11531) se fait auprès de la mairie qui a établi l'acte, ici Valcroze, avec une copie intégrale de moins de 3 mois de l'acte à corriger, un acte sans erreur ou un document justifiant la rectification (acte de naissance du père, par exemple) et une copie de sa pièce d'identité.;Comment corriger une erreur sur un acte de naissance (nom sans accent) pour une personne née en France en 1962 ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « État civil et citoyenneté ».
 
@@ -149,7 +149,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-017;a_completer;;"Il n'est pas possible d'obtenir une carte d'identité en urgence ; seul un passeport peut être délivré en urgence et, pour un mineur, à titre exceptionnel pour un déplacement urgent, notamment médical ou humanitaire (maladie grave ou décès d'un proche), ce qu'un voyage scolaire n'est pas ; il faut demander le renouvellement de la carte pour perte selon la procédure normale.";Comment obtenir une pièce d'identité en urgence pour une mineure de 15 ans partie dans 2 jours sans passeport ?;;;"Madame, Monsieur,
+c-017;a_completer;"Urgent et sans réponse : pas de carte d'identité en urgence (F16872) ; passeport d'urgence réservé aux motifs médicaux ou humanitaires (F1035).";"Il n'est pas possible d'obtenir une carte d'identité en urgence ; seul un passeport peut être délivré en urgence et, pour un mineur, à titre exceptionnel pour un déplacement urgent, notamment médical ou humanitaire (maladie grave ou décès d'un proche), ce qu'un voyage scolaire n'est pas ; il faut demander le renouvellement de la carte pour perte selon la procédure normale.";Comment obtenir une pièce d'identité en urgence pour une mineure de 15 ans partie dans 2 jours sans passeport ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « État civil et citoyenneté ».
 
@@ -158,7 +158,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-018;a_completer;;"Première demande de passeport d'un majeur : timbre fiscal de 86 € ; dépôt, souvent sur rendez-vous, dans une mairie équipée d'une station d'enregistrement (pré-demande en ligne possible) ; les délais de fabrication varient selon la période et s'allongent à l'approche de l'été, d'où l'intérêt de faire la demande tôt.";Combien coûte et combien de temps faut-il pour obtenir un passeport pour la première fois en France ?;;;"Madame, Monsieur,
+c-018;a_completer;"Questions sans réponse : timbre fiscal de 86 € ; délais de fabrication variables, plus longs avant l'été (F14929).";"Première demande de passeport d'un majeur : timbre fiscal de 86 € ; dépôt, souvent sur rendez-vous, dans une mairie équipée d'une station d'enregistrement (pré-demande en ligne possible) ; les délais de fabrication varient selon la période et s'allongent à l'approche de l'été, d'où l'intérêt de faire la demande tôt.";Combien coûte et combien de temps faut-il pour obtenir un passeport pour la première fois en France ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « État civil et citoyenneté ».
 
@@ -167,7 +167,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-019;a_completer;;"Un abri de jardin indépendant de plus de 5 m² et jusqu'à 20 m² (ici 12 m²) nécessite une déclaration préalable hors secteur protégé ; il faut respecter le PLU (et le cahier des charges du lotissement) et, si le PLU ne fixe pas de distance, l'implanter en limite de propriété ou à 3 mètres minimum de celle-ci.";Dois-je déclarer un cabanon de 12 m² non accolé à ma maison dans un lotissement ?;;;"Madame, Monsieur,
+c-019;a_completer;"Questions sans réponse : abri de 12 m² soumis à déclaration préalable ; sans règle du PLU, en limite ou à 3 m minimum (F662).";"Un abri de jardin indépendant de plus de 5 m² et jusqu'à 20 m² (ici 12 m²) nécessite une déclaration préalable hors secteur protégé ; il faut respecter le PLU (et le cahier des charges du lotissement) et, si le PLU ne fixe pas de distance, l'implanter en limite de propriété ou à 3 mètres minimum de celle-ci.";Dois-je déclarer un cabanon de 12 m² non accolé à ma maison dans un lotissement ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Urbanisme ».
 
@@ -176,7 +176,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-020;a_completer;;"Le recours devant le maire devait être fait dans le mois suivant le premier jour d'affichage et n'est plus possible ; reste le recours devant le tribunal administratif, dans les 2 mois à compter du premier jour d'affichage (téléservice, dépôt ou lettre RAR), avec le titre de propriété et l'arrêté contesté, puis l'envoi d'une copie intégrale par RAR au voisin et à la mairie dans les 15 jours francs.";Puis-je contester un permis de construire en envoyant un courrier ou dois-je saisir le tribunal ?;;F17669;"Madame, Monsieur,
+c-020;a_completer;"Urgent et sans réponse : recours au maire forclos (1 mois) ; reste le tribunal administratif, 2 mois après le premier affichage (F20567).";"Le recours devant le maire devait être fait dans le mois suivant le premier jour d'affichage et n'est plus possible ; reste le recours devant le tribunal administratif, dans les 2 mois à compter du premier jour d'affichage (téléservice, dépôt ou lettre RAR), avec le titre de propriété et l'arrêté contesté, puis l'envoi d'une copie intégrale par RAR au voisin et à la mairie dans les 15 jours francs.";Puis-je contester un permis de construire en envoyant un courrier ou dois-je saisir le tribunal ?;;F17669;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Urbanisme ».
 
@@ -185,7 +185,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-021;a_completer;;"Une piscine enterrée non couverte de plus de 10 m² et jusqu'à 100 m² (ici 32 m²) nécessite une déclaration préalable en mairie ; elle doit être équipée d'un dispositif de sécurité normalisé contre la noyade (barrière, alarme, couverture ou abri).";Quelle autorisation demander pour construire une piscine enterrée de 8 m × 4 m sans abri au printemps ?;;;"Madame, Monsieur,
+c-021;a_completer;"Questions sans réponse : bassin de 32 m² soumis à déclaration préalable ; dispositif de sécurité contre la noyade obligatoire (F31404).";"Une piscine enterrée non couverte de plus de 10 m² et jusqu'à 100 m² (ici 32 m²) nécessite une déclaration préalable en mairie ; elle doit être équipée d'un dispositif de sécurité normalisé contre la noyade (barrière, alarme, couverture ou abri).";Quelle autorisation demander pour construire une piscine enterrée de 8 m × 4 m sans abri au printemps ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Urbanisme ».
 
@@ -194,7 +194,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-022;a_completer;;Un mur de clôture de moins de 2 m est en principe dispensé de formalité, sauf en secteur protégé, dans un secteur délimité par le PLU ou si la commune a soumis les clôtures à déclaration, cas où une déclaration préalable est nécessaire : le service urbanisme doit vérifier la situation du terrain et les règles du PLU.;Dois-je demander une autorisation pour construire un mur de 1,80 m de haut entre deux propriétés ?;;F31473;"Madame, Monsieur,
+c-022;a_completer;Question sans réponse : mur de moins de 2 m dispensé, sauf secteur protégé, secteur du PLU ou clôtures soumises à déclaration (F3131).;Un mur de clôture de moins de 2 m est en principe dispensé de formalité, sauf en secteur protégé, dans un secteur délimité par le PLU ou si la commune a soumis les clôtures à déclaration, cas où une déclaration préalable est nécessaire : le service urbanisme doit vérifier la situation du terrain et les règles du PLU.;Dois-je demander une autorisation pour construire un mur de 1,80 m de haut entre deux propriétés ?;;F31473;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Urbanisme ».
 
@@ -203,7 +203,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-023;;;"Un ravalement à l'identique est dispensé d'autorisation, mais changer la couleur de la façade modifie l'aspect extérieur et nécessite une déclaration préalable ; une déclaration est aussi exigée en secteur protégé ou si la commune a soumis le ravalement à autorisation.";Dois-je demander une autorisation pour ravaler une maison dans le centre ancien et changer la couleur de l'enduit ?;"Oui, vous devez demander une autorisation.
+c-023;juste;Réponse juste (F36779) : changer la couleur de la façade modifie l'aspect extérieur et impose une déclaration préalable.;"Un ravalement à l'identique est dispensé d'autorisation, mais changer la couleur de la façade modifie l'aspect extérieur et nécessite une déclaration préalable ; une déclaration est aussi exigée en secteur protégé ou si la commune a soumis le ravalement à autorisation.";Dois-je demander une autorisation pour ravaler une maison dans le centre ancien et changer la couleur de l'enduit ?;"Oui, vous devez demander une autorisation.
 
 Vos travaux sont soumis à déclaration préalable de travaux car vous modifiez l’aspect extérieur de la façade en changeant la couleur de l’enduit, et votre maison se situe dans un secteur ancien (potentiellement protégé ou soumis à des règles spécifiques).";F36779;"Madame, Monsieur,
 
@@ -218,7 +218,7 @@ Source : service-public.gouv.fr, fiche « Quelle autorisation d'urbanisme faut-i
 Cordialement,
 
 Le service relations aux usagers"
-c-024;;;"Transformer plus de 5 m² de garage en pièce de vie nécessite une déclaration préalable, de même que le remplacement de la porte de garage par une baie vitrée (modification de l'aspect extérieur) ; le PLU peut imposer de recréer une place de stationnement.";Dois-je demander un permis pour transformer un garage de 18 m² en chambre avec une baie vitrée ?;Non, vous ne devez pas demander un permis de construire pour transformer un garage de 18 m² en chambre avec une baie vitrée, mais vous devez déposer une déclaration préalable (DP) car la surface dépasse 5 m² et que la baie vitrée modifie l’aspect extérieur du bâtiment.;F24611;"Madame, Monsieur,
+c-024;juste;"Réponse juste : déclaration préalable, pas de permis (F36776) ; la fiche citée, F24611 sur les sous-sols, convient moins bien que F36776.";"Transformer plus de 5 m² de garage en pièce de vie nécessite une déclaration préalable, de même que le remplacement de la porte de garage par une baie vitrée (modification de l'aspect extérieur) ; le PLU peut imposer de recréer une place de stationnement.";Dois-je demander un permis pour transformer un garage de 18 m² en chambre avec une baie vitrée ?;Non, vous ne devez pas demander un permis de construire pour transformer un garage de 18 m² en chambre avec une baie vitrée, mais vous devez déposer une déclaration préalable (DP) car la surface dépasse 5 m² et que la baie vitrée modifie l’aspect extérieur du bâtiment.;F24611;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Urbanisme ».
 
@@ -229,7 +229,7 @@ Source : service-public.gouv.fr, fiche « Sous-sol ou combles : peut-on en faire
 Cordialement,
 
 Le service relations aux usagers"
-c-025;a_completer;;"Un futur acquéreur peut demander un certificat d'urbanisme ; pour savoir si la maison est réalisable il faut un CU opérationnel (formulaire en 4 exemplaires avec plan de situation et description du projet), gratuit, que la mairie instruit en 2 mois ; il est valable 18 mois.";Puis-je demander un certificat d'urbanisme (CU) pour un terrain de 900 m² en zone naturelle avant l'achat, et quel est son coût et sa durée de validité ?;;;"Madame, Monsieur,
+c-025;a_completer;"Questions sans réponse : un futur acquéreur peut demander un CU, gratuit ; CU opérationnel instruit en 2 mois, valable 18 mois (F1633).";"Un futur acquéreur peut demander un certificat d'urbanisme ; pour savoir si la maison est réalisable il faut un CU opérationnel (formulaire en 4 exemplaires avec plan de situation et description du projet), gratuit, que la mairie instruit en 2 mois ; il est valable 18 mois.";Puis-je demander un certificat d'urbanisme (CU) pour un terrain de 900 m² en zone naturelle avant l'achat, et quel est son coût et sa durée de validité ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Urbanisme ».
 
@@ -238,7 +238,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-026;juste;;Accuser réception et transmettre au service urbanisme, qui vérifie la réception des pièces complémentaires dans le dossier et indique à l'usager l'état de l'instruction.;Quel est le statut actuel de mon dossier de permis de construire (n° PC 034 315 26 V0042) et quand puis-je m'attendre à une réponse ?;;;"Madame, Monsieur,
+c-026;juste;"Accusé de réception juste : l'état du dossier relève du service Urbanisme ; aucune fiche ne peut y répondre.";Accuser réception et transmettre au service urbanisme, qui vérifie la réception des pièces complémentaires dans le dossier et indique à l'usager l'état de l'instruction.;Quel est le statut actuel de mon dossier de permis de construire (n° PC 034 315 26 V0042) et quand puis-je m'attendre à une réponse ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Urbanisme ».
 
@@ -247,7 +247,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-027;juste;;Accuser réception et faire intervenir immédiatement les services techniques pour sécuriser le trou et remettre une plaque (danger pour les piétons).;Que faire en cas de bouche d'égout manquante ou endommagée sur un trottoir fréquenté par des enfants ?;;;"Madame, Monsieur,
+c-027;juste;"Accusé de réception juste (Voirie) ; la mise en sécurité immédiate du trou relève du service.";Accuser réception et faire intervenir immédiatement les services techniques pour sécuriser le trou et remettre une plaque (danger pour les piétons).;Que faire en cas de bouche d'égout manquante ou endommagée sur un trottoir fréquenté par des enfants ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Voirie, éclairage et espaces verts ».
 
@@ -256,7 +256,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-028;juste;;Accuser réception et envoyer en urgence les services des espaces verts pour baliser l'arrêt et couper la branche.;;;;"Madame, Monsieur,
+c-028;juste;"Accusé de réception juste (Voirie, espaces verts) ; la mise en sécurité de l'arrêt relève du service.";Accuser réception et envoyer en urgence les services des espaces verts pour baliser l'arrêt et couper la branche.;;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Voirie, éclairage et espaces verts ».
 
@@ -265,7 +265,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-029;juste;;Accuser réception et faire intervenir en urgence les services techniques sur le feu, en sécurisant le carrefour avec la police municipale si besoin.;;;;"Madame, Monsieur,
+c-029;juste;"Accusé de réception juste (Voirie) ; l'intervention urgente sur le feu relève du service.";Accuser réception et faire intervenir en urgence les services techniques sur le feu, en sécurisant le carrefour avec la police municipale si besoin.;;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Voirie, éclairage et espaces verts ».
 
@@ -274,7 +274,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-030;juste;;Accuser réception et transmettre aux services techniques pour la réparation de l'éclairage public.;;;;"Madame, Monsieur,
+c-030;juste;"Accusé de réception juste (Voirie) ; la réparation de l'éclairage relève du service.";Accuser réception et transmettre aux services techniques pour la réparation de l'éclairage public.;;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Voirie, éclairage et espaces verts ».
 
@@ -283,7 +283,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-031;juste;;Accuser réception, transmettre aux services techniques pour reboucher le nid-de-poule et indiquer à l'usager comment adresser à la mairie une demande d'indemnisation avec ses justificatifs.;Qui prend en charge la réparation d'un dommage causé par un nid-de-poule sur une voie communale ?;;;"Madame, Monsieur,
+c-031;a_completer;Accusé de réception juste (Voirie), mais la question du remboursement reste sans réponse : indiquer comment adresser une demande d'indemnisation à la mairie.;Accuser réception, transmettre aux services techniques pour reboucher le nid-de-poule et indiquer à l'usager comment adresser à la mairie une demande d'indemnisation avec ses justificatifs.;Qui prend en charge la réparation d'un dommage causé par un nid-de-poule sur une voie communale ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Voirie, éclairage et espaces verts ».
 
@@ -292,7 +292,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-032;;;"Cela dépend d'un arrêté municipal : s'il existe (affiché en mairie), l'occupant, même locataire, doit déneiger devant chez lui, sous peine d'une amende de 150 € maximum et de voir sa responsabilité engagée en cas d'accident ; sinon c'est la mairie qui déneige la voie publique, trottoirs compris.";Qui doit déneiger les trottoirs devant une maison en location ?;Oui, le locataire doit déneiger les trottoirs devant une maison en location si un arrêté municipal le prévoit. Cette obligation s'applique aux occupants, y compris les locataires.;F15133;"Madame, Monsieur,
+c-032;a_completer;"Règle juste (F15133) mais incomplète : dire si Valcroze a pris un arrêté ; sinon, la mairie déneige. Amende de 150 € maximum.";"Cela dépend d'un arrêté municipal : s'il existe (affiché en mairie), l'occupant, même locataire, doit déneiger devant chez lui, sous peine d'une amende de 150 € maximum et de voir sa responsabilité engagée en cas d'accident ; sinon c'est la mairie qui déneige la voie publique, trottoirs compris.";Qui doit déneiger les trottoirs devant une maison en location ?;Oui, le locataire doit déneiger les trottoirs devant une maison en location si un arrêté municipal le prévoit. Cette obligation s'applique aux occupants, y compris les locataires.;F15133;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Voirie, éclairage et espaces verts ».
 
@@ -303,7 +303,7 @@ Source : service-public.gouv.fr, fiche « Faut-il déneiger le trottoir situé d
 Cordialement,
 
 Le service relations aux usagers"
-c-033;a_completer;;"Le canapé est un encombrant à faire collecter selon le mode prévu par la commune (enlèvement sur rendez-vous, collecte à date fixe ou dépôt en déchetterie) ; pour le frigo, le magasin qui livre le nouvel appareil doit reprendre gratuitement l'ancien.";Comment se débarrasser d'un canapé de 3 places et d'un réfrigérateur à Valcroze ?;;;"Madame, Monsieur,
+c-033;a_completer;"Question sans réponse : canapé collecté selon le mode prévu par la commune (F31954) ; le magasin doit reprendre gratuitement l'ancien frigo (F31955).";"Le canapé est un encombrant à faire collecter selon le mode prévu par la commune (enlèvement sur rendez-vous, collecte à date fixe ou dépôt en déchetterie) ; pour le frigo, le magasin qui livre le nouvel appareil doit reprendre gratuitement l'ancien.";Comment se débarrasser d'un canapé de 3 places et d'un réfrigérateur à Valcroze ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Collecte des déchets ».
 
@@ -312,7 +312,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-034;;;"Non : il est interdit de brûler les déchets verts dans son jardin, à l'air libre comme en incinérateur, sous peine d'une amende de 750 € ; il faut les composter, les utiliser en paillage ou les déposer selon les règles de la commune (déchetterie, collecte), des dérogations n'existant que dans des cas précis.";Puis-je brûler des branches de taille (2 m³) dans mon jardin sans remorque ni déchetterie à proximité ?;"Non, vous ne pouvez pas brûler des branches de taille dans votre jardin.
+c-034;juste;"Réponse juste (F31858) : brûlage interdit, à l'air libre comme en incinérateur ; les solutions (compost, paillage, collecte) pourraient être ajoutées.";"Non : il est interdit de brûler les déchets verts dans son jardin, à l'air libre comme en incinérateur, sous peine d'une amende de 750 € ; il faut les composter, les utiliser en paillage ou les déposer selon les règles de la commune (déchetterie, collecte), des dérogations n'existant que dans des cas précis.";Puis-je brûler des branches de taille (2 m³) dans mon jardin sans remorque ni déchetterie à proximité ?;"Non, vous ne pouvez pas brûler des branches de taille dans votre jardin.
 
 Il est interdit de brûler des déchets verts, y compris les branches de taille, que ce soit à l'air libre ou avec un incinérateur de jardin, en raison des risques pour la santé et l'environnement.";F31858;"Madame, Monsieur,
 
@@ -327,7 +327,7 @@ Source : service-public.gouv.fr, fiche « Peut-on brûler des déchets verts (v�
 Cordialement,
 
 Le service relations aux usagers"
-c-035;a_completer;;"Laisser un bac à ordures en permanence dans la rue est interdit et passible d'une amende de 750 € maximum ; la mairie peut rappeler aux voisins les jours et horaires de sortie des bacs et faire constater l'infraction.";;;;"Madame, Monsieur,
+c-035;a_completer;Question sans réponse : laisser un bac en permanence dans la rue est interdit, amende de 750 € maximum (F16217).;"Laisser un bac à ordures en permanence dans la rue est interdit et passible d'une amende de 750 € maximum ; la mairie peut rappeler aux voisins les jours et horaires de sortie des bacs et faire constater l'infraction.";;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Collecte des déchets ».
 
@@ -336,7 +336,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-036;a_completer;;"Faire enlever le dépôt par les services ; l'abandon de déchets sur la voie publique est puni d'une amende forfaitaire de 135 € (375 € après 45 jours), jusqu'à 1 500 € avec confiscation du véhicule s'il a servi au transport.";Comment signaler un dépôt sauvage de déchets dangereux ou encombrants ?;;;"Madame, Monsieur,
+c-036;a_completer;Enlèvement bien transmis, mais la question sur les sanctions reste sans réponse : amende de 135 € à 1 500 € (F31963).;"Faire enlever le dépôt par les services ; l'abandon de déchets sur la voie publique est puni d'une amende forfaitaire de 135 € (375 € après 45 jours), jusqu'à 1 500 € avec confiscation du véhicule s'il a servi au transport.";Comment signaler un dépôt sauvage de déchets dangereux ou encombrants ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Collecte des déchets ».
 
@@ -345,7 +345,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-037;juste;;Accuser réception et signaler l'oubli de collecte au service ou au prestataire chargé de la collecte du tri pour un passage rapide.;Que faire si les bacs jaunes ne sont pas ramassés dans ma rue ?;;;"Madame, Monsieur,
+c-037;juste;"Accusé de réception juste (Déchets) ; le passage de rattrapage relève du service ou de son prestataire.";Accuser réception et signaler l'oubli de collecte au service ou au prestataire chargé de la collecte du tri pour un passage rapide.;Que faire si les bacs jaunes ne sont pas ramassés dans ma rue ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Collecte des déchets ».
 
@@ -354,7 +354,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-038;a_completer;;"Oui : l'obligation d'instruction s'applique dès la rentrée de l'année civile où l'enfant a 3 ans, donc septembre 2027 ; l'inscription se fait d'abord en mairie (pièce d'identité ou livret de famille, justificatif de domicile, attestation des vaccinations obligatoires), qui délivre un certificat d'inscription, puis à l'école.";Mon enfant né en novembre 2024 peut-il entrer en maternelle en septembre 2027 s'il n'aura pas 3 ans ? Quels documents faut-il pour son inscription ?;;F1864;"Madame, Monsieur,
+c-038;a_completer;"Sans réponse : oui, obligation dès la rentrée de l'année civile des 3 ans, donc septembre 2027 ; inscription en mairie puis à l'école (F1864).";"Oui : l'obligation d'instruction s'applique dès la rentrée de l'année civile où l'enfant a 3 ans, donc septembre 2027 ; l'inscription se fait d'abord en mairie (pièce d'identité ou livret de famille, justificatif de domicile, attestation des vaccinations obligatoires), qui délivre un certificat d'inscription, puis à l'école.";Mon enfant né en novembre 2024 peut-il entrer en maternelle en septembre 2027 s'il n'aura pas 3 ans ? Quels documents faut-il pour son inscription ?;;F1864;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Écoles, cantine et périscolaire ».
 
@@ -363,7 +363,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-039;a_completer;;En principe l'inscription dans l'école d'une autre commune demande l'accord du maire de la commune de résidence puis de celui de la commune d'accueil, mais lorsqu'un frère ou une sœur est inscrit dans cette école la même année scolaire, l'accord préalable du maire de Valcroze n'est pas nécessaire.;Doit-on demander une autorisation de la mairie de Valcroze pour inscrire un enfant de 6 ans au CP dans une école de Montpellier ?;;;"Madame, Monsieur,
+c-039;a_completer;Question sans réponse : frère inscrit dans cette école la même année, l'accord préalable du maire de Valcroze n'est pas nécessaire (F598).;En principe l'inscription dans l'école d'une autre commune demande l'accord du maire de la commune de résidence puis de celui de la commune d'accueil, mais lorsqu'un frère ou une sœur est inscrit dans cette école la même année scolaire, l'accord préalable du maire de Valcroze n'est pas nécessaire.;Doit-on demander une autorisation de la mairie de Valcroze pour inscrire un enfant de 6 ans au CP dans une école de Montpellier ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Écoles, cantine et périscolaire ».
 
@@ -372,7 +372,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-040;a_completer;;Oui : un projet d'accueil individualisé (PAI), demandé par la famille au directeur de l'école et élaboré avec le médecin scolaire, permet d'adapter l'accueil à la cantine (menus adaptés si possible, ou panier-repas fourni par la famille).;Puis-je inscrire mon enfant de 6 ans à la cantine scolaire alors qu'il est allergique aux arachides et possède une trousse d'urgence ?;;;"Madame, Monsieur,
+c-040;a_completer;"Questions sans réponse : oui, avec un projet d'accueil individualisé demandé au directeur d'école ; menus adaptés ou panier-repas (F21392, F24570).";Oui : un projet d'accueil individualisé (PAI), demandé par la famille au directeur de l'école et élaboré avec le médecin scolaire, permet d'adapter l'accueil à la cantine (menus adaptés si possible, ou panier-repas fourni par la famille).;Puis-je inscrire mon enfant de 6 ans à la cantine scolaire alors qu'il est allergique aux arachides et possède une trousse d'urgence ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Écoles, cantine et périscolaire ».
 
@@ -381,7 +381,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-041;juste;;Accuser réception et envoyer immédiatement les services techniques pour sécuriser la classe, arrêter la fuite et contrôler le reste du plafond.;;;;"Madame, Monsieur,
+c-041;juste;"Accusé de réception juste : bâtiment scolaire, service Écoles selon le guide ; l'intervention urgente relève de la mairie.";Accuser réception et envoyer immédiatement les services techniques pour sécuriser la classe, arrêter la fuite et contrôler le reste du plafond.;;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Écoles, cantine et périscolaire ».
 
@@ -390,7 +390,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-042;a_completer;;Après un déménagement, les enfants doivent être inscrits dans les 8 jours : demander un certificat de radiation à l'ancienne école, les inscrire à la mairie du nouveau domicile (pièce d'identité ou livret de famille, justificatif de domicile), qui délivre un certificat d'inscription, puis se présenter à la nouvelle école avec ces certificats, le livret de famille et l'attestation des vaccinations.;Comment inscrire un enfant en cours d'année dans une école primaire en France ?;;;"Madame, Monsieur,
+c-042;a_completer;Questions sans réponse : inscription dans les 8 jours, certificat de radiation, inscription en mairie puis à l'école (F1881).;Après un déménagement, les enfants doivent être inscrits dans les 8 jours : demander un certificat de radiation à l'ancienne école, les inscrire à la mairie du nouveau domicile (pièce d'identité ou livret de famille, justificatif de domicile), qui délivre un certificat d'inscription, puis se présenter à la nouvelle école avec ces certificats, le livret de famille et l'attestation des vaccinations.;Comment inscrire un enfant en cours d'année dans une école primaire en France ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Écoles, cantine et périscolaire ».
 
@@ -399,7 +399,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-043;a_completer;;"Non : il suffit de renouveler la demande, à faire chaque année entre le 10e et le 12e mois, en ligne ou au guichet (formulaire cerfa n°14069 avec le numéro unique, les revenus et une copie de la pièce d'identité), en signalant la grossesse avec un justificatif ; sans renouvellement, la demande est radiée et il faudrait tout recommencer.";Dois-je refaire une demande de logement social après l'expiration de ma demande initiale en raison d'un changement de situation familiale ?;;;"Madame, Monsieur,
+c-043;a_completer;"Question sans réponse : pas besoin de tout recommencer ; renouveler entre le 10e et le 12e mois en signalant la grossesse (F32880).";"Non : il suffit de renouveler la demande, à faire chaque année entre le 10e et le 12e mois, en ligne ou au guichet (formulaire cerfa n°14069 avec le numéro unique, les revenus et une copie de la pièce d'identité), en signalant la grossesse avec un justificatif ; sans renouvellement, la demande est radiée et il faudrait tout recommencer.";Dois-je refaire une demande de logement social après l'expiration de ma demande initiale en raison d'un changement de situation familiale ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Action sociale (CCAS) ».
 
@@ -408,7 +408,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-044;juste;;Urgence : le CCAS contacte et visite la personne le jour même, organise une solution de chauffage ou un hébergement temporaire et le dépannage, et s'assure qu'elle s'alimente.;;;;"Madame, Monsieur,
+c-044;juste;"Accusé de réception juste (CCAS) ; la visite et la solution de chauffage, urgentes, relèvent du service.";Urgence : le CCAS contacte et visite la personne le jour même, organise une solution de chauffage ou un hébergement temporaire et le dépannage, et s'assure qu'elle s'alimente.;;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Action sociale (CCAS) ».
 
@@ -417,7 +417,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-045;juste;;Urgence : le CCAS organise une mise à l'abri dès ce soir (hébergement d'urgence, 115) et oriente vers la police ou la gendarmerie, car changer la serrure sans décision de justice est une expulsion illégale.;Où dormir ce soir avec mes deux enfants de 4 et 7 ans en cas d’urgence habitation ?;;;"Madame, Monsieur,
+c-045;juste;Accusé de réception juste (CCAS), service qui organise la mise à l'abri dès ce soir.;Urgence : le CCAS organise une mise à l'abri dès ce soir (hébergement d'urgence, 115) et oriente vers la police ou la gendarmerie, car changer la serrure sans décision de justice est une expulsion illégale.;Où dormir ce soir avec mes deux enfants de 4 et 7 ans en cas d’urgence habitation ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Action sociale (CCAS) ».
 
@@ -426,7 +426,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-046;juste;;Urgence : le CCAS reçoit la personne au plus vite, organise une mise à l'abri pour elle et ses enfants et une aide financière d'urgence, et l'oriente vers le 3919, les associations d'aide aux victimes et le dépôt de plainte (17 en cas de danger), en la contactant uniquement au nouveau numéro.;;;;"Madame, Monsieur,
+c-046;juste;"Accusé de réception juste (CCAS), service qui organise la mise à l'abri ; recontacter uniquement au nouveau numéro.";Urgence : le CCAS reçoit la personne au plus vite, organise une mise à l'abri pour elle et ses enfants et une aide financière d'urgence, et l'oriente vers le 3919, les associations d'aide aux victimes et le dépôt de plainte (17 en cas de danger), en la contactant uniquement au nouveau numéro.;;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Action sociale (CCAS) ».
 
@@ -435,7 +435,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-047;a_completer;;"Une personne sans domicile stable, hébergée temporairement chez des tiers, peut demander une domiciliation au CCAS (commune de plus de 1 500 habitants) si elle a un lien avec la commune, ce qui est le cas avec son emploi à Valcroze ; la demande se fait sur formulaire, suivie d'un entretien obligatoire, et la domiciliation vaut 1 an renouvelable.";Puis-je faire suivre mon courrier de la CAF à la mairie alors que je n’ai pas d’adresse fixe ?;;;"Madame, Monsieur,
+c-047;a_completer;Question sans réponse : domiciliation possible au CCAS (hébergé chez des tiers, emploi à Valcroze), entretien obligatoire (F17317).;"Une personne sans domicile stable, hébergée temporairement chez des tiers, peut demander une domiciliation au CCAS (commune de plus de 1 500 habitants) si elle a un lien avec la commune, ce qui est le cas avec son emploi à Valcroze ; la demande se fait sur formulaire, suivie d'un entretien obligatoire, et la domiciliation vaut 1 an renouvelable.";Puis-je faire suivre mon courrier de la CAF à la mairie alors que je n’ai pas d’adresse fixe ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Action sociale (CCAS) ».
 
@@ -444,7 +444,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-048;a_completer;;"Une personne d'au moins 65 ans qui ne peut plus faire ses courses ni sa cuisine, vivant seule avec moins de 1 043,59 € par mois, peut obtenir une aide du département pour le portage de repas ; la demande se fait auprès de la mairie (CCAS) ; l'Apa peut aussi prendre ces frais en charge selon le département.";Comment obtenir une aide pour la livraison de repas à domicile pour une personne âgée de plus de 65 ans en situation de dépendance ?;;F248;"Madame, Monsieur,
+c-048;a_completer;Questions sans réponse : aide du département au portage de repas dès 65 ans sous 1 043,59 € par mois, demande en mairie, CCAS (F248).;"Une personne d'au moins 65 ans qui ne peut plus faire ses courses ni sa cuisine, vivant seule avec moins de 1 043,59 € par mois, peut obtenir une aide du département pour le portage de repas ; la demande se fait auprès de la mairie (CCAS) ; l'Apa peut aussi prendre ces frais en charge selon le département.";Comment obtenir une aide pour la livraison de repas à domicile pour une personne âgée de plus de 65 ans en situation de dépendance ?;;F248;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Action sociale (CCAS) ».
 
@@ -453,7 +453,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-049;a_completer;;"Le bruit peut constituer un trouble anormal de jour comme de nuit (il n'y a pas de droit au bruit avant 22 h) ; après la démarche amiable, envoyer un courrier simple puis recommandé, prévenir le bailleur ou le syndic et le maire ; la police ou la gendarmerie peut constater le tapage nocturne, puni d'une amende forfaitaire de 68 €, et un conciliateur de justice peut être saisi gratuitement.";;;;"Madame, Monsieur,
+c-049;a_completer;"Questions sans réponse : pas de droit au bruit avant 22 h ; démarches amiables, maire, police ou gendarmerie pour constater, conciliateur (F612).";"Le bruit peut constituer un trouble anormal de jour comme de nuit (il n'y a pas de droit au bruit avant 22 h) ; après la démarche amiable, envoyer un courrier simple puis recommandé, prévenir le bailleur ou le syndic et le maire ; la police ou la gendarmerie peut constater le tapage nocturne, puni d'une amende forfaitaire de 68 €, et un conciliateur de justice peut être saisi gratuitement.";;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Tranquillité publique et police municipale ».
 
@@ -462,7 +462,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-050;juste;;Accuser réception et transmettre à la police municipale pour constater l'abandon du véhicule et engager la procédure de mise en fourrière.;;;;"Madame, Monsieur,
+c-050;juste;"Accusé de réception juste (police municipale) ; le constat d'abandon et la mise en fourrière relèvent du service.";Accuser réception et transmettre à la police municipale pour constater l'abandon du véhicule et engager la procédure de mise en fourrière.;;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Tranquillité publique et police municipale ».
 
@@ -471,7 +471,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-051;a_completer;;"Faire vérifier chez un vétérinaire ou une association si le chien est identifié (puce ou tatouage) et, si oui, le déclarer à l'I-Cad qui prévient le propriétaire ; interroger le voisinage ; à défaut, le confier à la fourrière communale, dont les conditions de prise en charge sont affichées en mairie.";Où signaler un chien errant trouvé près d'un stade municipal ?;;;"Madame, Monsieur,
+c-051;a_completer;Questions sans réponse : faire lire la puce chez un vétérinaire (I-Cad), sinon fourrière communale, conditions affichées en mairie (F32338).;"Faire vérifier chez un vétérinaire ou une association si le chien est identifié (puce ou tatouage) et, si oui, le déclarer à l'I-Cad qui prévient le propriétaire ; interroger le voisinage ; à défaut, le confier à la fourrière communale, dont les conditions de prise en charge sont affichées en mairie.";Où signaler un chien errant trouvé près d'un stade municipal ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Tranquillité publique et police municipale ».
 
@@ -480,7 +480,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-052;juste;;Accuser réception et transmettre à la police municipale pour des patrouilles et des contrôles aux heures signalées, en lien avec la gendarmerie.;;;;"Madame, Monsieur,
+c-052;juste;"Accusé de réception juste (police municipale) ; les patrouilles aux heures signalées relèvent du service.";Accuser réception et transmettre à la police municipale pour des patrouilles et des contrôles aux heures signalées, en lien avec la gendarmerie.;;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Tranquillité publique et police municipale ».
 
@@ -489,7 +489,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-053;a_completer;;"Signaler par écrit au bailleur les rassemblements (fréquence, horaires, troubles) en lui demandant de les faire cesser ; la police municipale ou nationale peut intervenir pour faire cesser l'attroupement, passible notamment d'une amende forfaitaire de 200 € ; le tag sur la façade est aussi à signaler au bailleur.";Comment signaler des nuisances répétées (fumée, déchets, blocage d’accès) et des tags dans un hall d’immeuble ?;;F612;"Madame, Monsieur,
+c-053;a_completer;"Question sans réponse : signaler par écrit au bailleur ; la police peut intervenir, attroupement passible d'une amende de 200 € (F13737).";"Signaler par écrit au bailleur les rassemblements (fréquence, horaires, troubles) en lui demandant de les faire cesser ; la police municipale ou nationale peut intervenir pour faire cesser l'attroupement, passible notamment d'une amende forfaitaire de 200 € ; le tag sur la façade est aussi à signaler au bailleur.";Comment signaler des nuisances répétées (fumée, déchets, blocage d’accès) et des tags dans un hall d’immeuble ?;;F612;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Tranquillité publique et police municipale ».
 
@@ -498,7 +498,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-054;juste;;Transmettre au service de gestion des salles, qui vérifie la disponibilité au 20 mars et communique les tarifs pour les habitants, la caution et les conditions de réservation.;La salle des fêtes Font-Vive est-elle disponible pour un événement privé le samedi 20 mars ?;;;"Madame, Monsieur,
+c-054;juste;Accusé de réception juste : disponibilité, tarif et caution sont des informations locales que le service des salles doit donner.;Transmettre au service de gestion des salles, qui vérifie la disponibilité au 20 mars et communique les tarifs pour les habitants, la caution et les conditions de réservation.;La salle des fêtes Font-Vive est-elle disponible pour un événement privé le samedi 20 mars ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Associations, sport et culture ».
 
@@ -507,7 +507,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-055;a_completer;;Une association peut tenir une buvette temporaire lors d'une manifestation qu'elle organise, avec l'autorisation du maire (5 autorisations par an au plus), mais seulement pour les boissons des groupes 1 et 3 : le rosé et la bière sont possibles, le pastis (plus de 18°) est interdit.;Quelles sont les démarches pour vendre de l'alcool lors d'un vide-grenier organisé par une association ?;;;"Madame, Monsieur,
+c-055;a_completer;"Sans réponse : buvette sur autorisation du maire, 5 par an ; groupes 1 et 3 seulement : rosé et bière oui, pastis non (F24345).";Une association peut tenir une buvette temporaire lors d'une manifestation qu'elle organise, avec l'autorisation du maire (5 autorisations par an au plus), mais seulement pour les boissons des groupes 1 et 3 : le rosé et la bière sont possibles, le pastis (plus de 18°) est interdit.;Quelles sont les démarches pour vendre de l'alcool lors d'un vide-grenier organisé par une association ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Associations, sport et culture ».
 
@@ -516,7 +516,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-056;juste;;Transmettre au service de gestion des salles et à la comptabilité pour vérifier l'encaissement de la caution et la rembourser.;Comment obtenir le remboursement d'un chèque de caution versé en erreur pour une location de salle municipale ?;;;"Madame, Monsieur,
+c-056;juste;"Accusé de réception juste ; le remboursement de la caution relève du service des salles et de la comptabilité.";Transmettre au service de gestion des salles et à la comptabilité pour vérifier l'encaissement de la caution et la rembourser.;Comment obtenir le remboursement d'un chèque de caution versé en erreur pour une location de salle municipale ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Associations, sport et culture ».
 
@@ -525,7 +525,7 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-057;juste;;Accuser réception et faire intervenir les services techniques avant la prochaine utilisation : retirer ou refixer la cage et en interdire l'usage en attendant.;Comment signaler un danger dans une salle municipale ?;;;"Madame, Monsieur,
+c-057;juste;"Accusé de réception juste (équipements sportifs) ; la mise en sécurité de la cage avant ce soir relève du service.";Accuser réception et faire intervenir les services techniques avant la prochaine utilisation : retirer ou refixer la cage et en interdire l'usage en attendant.;Comment signaler un danger dans une salle municipale ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Associations, sport et culture ».
 
@@ -534,21 +534,21 @@ Le service vous répondra dans les meilleurs délais.
 Cordialement,
 
 Le service relations aux usagers"
-c-058;juste;;"Hors compétence de la mairie : le changement d'adresse sur la carte grise se fait en ligne sur le site de l'ANTS ; y orienter l'usager.";Où et dans quel délai déclarer un déménagement pour modifier une carte grise ?;;;"Madame, Monsieur,
+c-058;a_completer;Hors compétence exact, mais l'organisme n'est pas nommé : changement d'adresse de la carte grise en ligne sur le site de l'ANTS.;"Hors compétence de la mairie : le changement d'adresse sur la carte grise se fait en ligne sur le site de l'ANTS ; y orienter l'usager.";Où et dans quel délai déclarer un déménagement pour modifier une carte grise ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message. Votre demande ne relève pas des compétences de la commune : l'agent qui vous répond vous indiquera l'organisme à contacter.
 
 Cordialement,
 
 Le service relations aux usagers"
-c-059;a_completer;;"La déclaration ne se fait pas en mairie mais auprès des services des impôts, depuis l'espace sécurisé d'impots.gouv.fr (« Gérer mes biens immobiliers »), dans les 90 jours suivant l'achèvement des travaux ; elle sert au calcul de la taxe foncière et de la taxe d'aménagement.";Où déclarer une piscine de 25 m² construite en novembre dernier pour la première fois ?;;;"Madame, Monsieur,
+c-059;a_completer;Hors compétence exact, mais orienter vers les impôts : déclaration sur impots.gouv.fr dans les 90 jours suivant l'achèvement (F35742).;"La déclaration ne se fait pas en mairie mais auprès des services des impôts, depuis l'espace sécurisé d'impots.gouv.fr (« Gérer mes biens immobiliers »), dans les 90 jours suivant l'achèvement des travaux ; elle sert au calcul de la taxe foncière et de la taxe d'aménagement.";Où déclarer une piscine de 25 m² construite en novembre dernier pour la première fois ?;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message. Votre demande ne relève pas des compétences de la commune : l'agent qui vous répond vous indiquera l'organisme à contacter.
 
 Cordialement,
 
 Le service relations aux usagers"
-c-060;juste;;"Remercier l'usager et transmettre ses remerciements au service des espaces verts ; aucune action n'est demandée.";;;;"Madame, Monsieur,
+c-060;juste;"Accusé de réception juste : les remerciements sont bien transmis aux espaces verts (Voirie) ; aucune action n'est demandée.";"Remercier l'usager et transmettre ses remerciements au service des espaces verts ; aucune action n'est demandée.";;;;"Madame, Monsieur,
 
 Nous avons bien reçu votre message, transmis au service « Voirie, éclairage et espaces verts ».
 
