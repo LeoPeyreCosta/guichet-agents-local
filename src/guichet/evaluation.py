@@ -77,22 +77,42 @@ def _jetons(texte: str) -> list[str]:
     return re.findall(r"[a-z0-9]+", _sans_accents(texte))
 
 
-def donnees_visibles(donnees: Iterable[str], texte: str) -> tuple[list[str], list[str]]:
+def donnees_visibles(donnees: Iterable[str], texte: str,
+                     original: str | None = None) -> tuple[list[str], list[str]]:
     """(données encore visibles entières, données visibles en partie) dans le
     texte pseudonymisé. En partie : un mot de trois lettres ou plus, ou un
     nombre de deux chiffres ou plus, de la donnée figure encore dans le texte
     (« Josiane [PERSONNE_1] » pour « Josiane Ferrand »). Les chiffres d'un
-    numéro sont comparés sans leurs séparateurs."""
+    numéro sont comparés sans leurs séparateurs ; un courriel l'est par ce
+    qui précède « @ ».
+
+    ``original`` : le message d'origine. Un mot qui y figure aussi hors des
+    données à masquer n'est pas une fuite : le guide laisse visible une rue
+    citée sans numéro (« le mur sur la rue des Lilas » quand l'adresse
+    « 12 rue des Lilas » est masquée)."""
+    donnees = list(donnees)
     jetons_texte = set(_jetons(texte))
     chiffres_texte = re.sub(r"\D", "", texte)
+    legitimes: set[str] = set()
+    if original is not None:
+        reste = original
+        for donnee in sorted(donnees, key=len, reverse=True):
+            reste = reste.replace(donnee, " ")
+        legitimes = set(_jetons(reste))
     entieres, partielles = [], []
     for donnee in donnees:
         if donnee in texte:
             entieres.append(donnee)
             continue
+        if "@" in donnee:
+            locale = _jetons(donnee.partition("@")[0])
+            if locale and " ".join(locale) in " ".join(_jetons(texte)):
+                partielles.append(donnee)
+            continue
         chiffres = re.sub(r"\D", "", donnee)
-        mots = [j for j in _jetons(donnee) if j not in _ANODINS and not j.isdigit() and len(j) >= 3]
-        nombres = [j for j in _jetons(donnee) if j.isdigit() and len(j) >= 2]
+        mots = [j for j in _jetons(donnee) if j not in _ANODINS and not j.isdigit() and len(j) >= 3
+                and j not in legitimes]
+        nombres = [j for j in _jetons(donnee) if j.isdigit() and len(j) >= 2 and j not in legitimes]
         visibles = (any(m in jetons_texte for m in mots) or any(n in jetons_texte for n in nombres)
                     or (len(chiffres) >= 8 and chiffres in chiffres_texte))
         if visibles:
@@ -170,7 +190,7 @@ def evaluer_une(graphe: Any, demande: DemandeAnnotee, fil: str) -> Resultat:
     etat = graphe.get_state(config(fil)).values
     tri = etat["tri"]
     reponse = etat.get("reponse") or {}
-    entieres, partielles = donnees_visibles(demande.donnees_personnelles, etat["pseudonymise"])
+    entieres, partielles = donnees_visibles(demande.donnees_personnelles, etat["pseudonymise"], demande.texte)
     return Resultat(
         id=demande.id, service_attendu=demande.service, service=tri["service"],
         urgent_attendu=demande.urgent, urgent=tri["urgent"], fiches_attendues=demande.fiches,
@@ -324,12 +344,38 @@ def bilan(resultats: list[Resultat], relecture: dict[str, tuple[str, str]] | Non
     return b
 
 
+#: Libellés affichés (les clés du bilan restent sans accents, pour le JSON).
+LIBELLES = {
+    "reponse": "réponse",
+    "donnees_visibles_entieres": "données encore visibles en entier",
+    "donnees_visibles_en_partie": "données visibles en partie",
+    "urgences_reperees": "urgences repérées",
+    "question_extraite_si_fiche_attendue": "question comprise, quand une fiche répond",
+    "fiche_attendue_parmi_les_passages_lus": "fiche attendue parmi les passages lus",
+    "donnee_si_fiche_attendue": "donnée, quand une fiche répond",
+    "donnee_sans_fiche_attendue": "donnée, quand aucune fiche ne répond",
+    "source_parmi_les_fiches_attendues": "source parmi les fiches attendues",
+    "moyen_s": "moyen (s)", "median_s": "médian (s)", "max_s": "maximum (s)", "total_min": "total (min)",
+    "brouillon_relu": "brouillon relu",
+    "a_completer": "à compléter",
+    "demande_entiere": "demande entière",
+    "entierement_juste": "entièrement juste",
+    "correction_humaine": "à corriger par l'agent",
+    "dont_brouillon_faux": "dont brouillon faux",
+    "dont_brouillon_faux_sans_avertissement": "dont brouillon faux sans avertissement",
+}
+
+
+def _libelle(cle: str) -> str:
+    return LIBELLES.get(cle, cle.replace("_", " "))
+
+
 def afficher_bilan(b: dict[str, Any], sortie: IO[str] | None = None) -> None:
     sortie = sortie or sys.stdout
     for etape, valeurs in b.items():
         if isinstance(valeurs, dict):
-            print(f"\n{etape}", file=sortie)
+            print(f"\n{_libelle(etape)}", file=sortie)
             for cle, valeur in valeurs.items():
-                print(f"  {cle.replace('_', ' ')} : {valeur}", file=sortie)
+                print(f"  {_libelle(cle)} : {valeur}", file=sortie)
         else:
-            print(f"{etape} : {valeurs}", file=sortie)
+            print(f"{_libelle(etape)} : {valeurs}", file=sortie)

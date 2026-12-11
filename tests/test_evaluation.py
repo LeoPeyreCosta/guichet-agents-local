@@ -29,6 +29,19 @@ def test_donnees_visibles():
     assert partielles == ["Josiane Ferrand", "06 12 34 56 78", "185037512000542"]
 
 
+def test_donnees_visibles_mots_cites_ailleurs_et_courriels():
+    original = ("Le mur sur la rue des Lilas est fissuré.\nJosiane Ferrand, 12 rue des Lilas\n"
+                "josiane.ferrand@exemple.fr")
+    texte = "Le mur sur la rue des Lilas est fissuré.\nJosiane [PERSONNE_1], [ADRESSE_1]\n[EMAIL_1]"
+    donnees = ["Josiane Ferrand", "12 rue des Lilas", "josiane.ferrand@exemple.fr"]
+    assert donnees_visibles(donnees, texte, original) == ([], ["Josiane Ferrand"])
+    # Sans le message d'origine, la rue citée ailleurs compte comme une fuite.
+    assert donnees_visibles(donnees, texte) == ([], ["Josiane Ferrand", "12 rue des Lilas"])
+    # Le courriel ne fuit que si ce qui précède « @ » reste visible.
+    assert donnees_visibles(["josiane.ferrand@exemple.fr"], "écrire à josiane.ferrand (at) exemple") == \
+        ([], ["josiane.ferrand@exemple.fr"])
+
+
 def test_evaluer_et_bilan(outils, tmp_path):
     graphe = chaine.construire(outils, InMemorySaver())
     journal = io.StringIO()
@@ -74,7 +87,7 @@ def test_evaluer_et_bilan(outils, tmp_path):
 
     sortie = io.StringIO()
     evaluation.afficher_bilan(complet, sortie)
-    assert "entierement juste : 2/3 (67 %)" in sortie.getvalue()
+    assert "entièrement juste : 2/3 (67 %)" in sortie.getvalue()
 
 
 def test_lire_jeu(tmp_path):
