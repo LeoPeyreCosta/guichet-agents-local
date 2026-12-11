@@ -46,6 +46,7 @@ class Etat(TypedDict, total=False):
     tri: dict
     alerte: str
     question: str
+    autres_questions: bool
     reponse: dict | None
     brouillon: str
     alertes: list[str]
@@ -83,7 +84,8 @@ def construire(outils: Outils, checkpointer: Any = None) -> Any:
         return {"alerte": f"URGENT : service « {etat['tri']['libelle']} »"}
 
     def question(etat: Etat) -> dict:
-        return {"question": redaction.extraire_question(etat["pseudonymise"], outils.modeles)}
+        question, autres = redaction.extraire_question(etat["pseudonymise"], outils.modeles)
+        return {"question": question, "autres_questions": autres}
 
     def repondre(etat: Etat) -> dict:
         return {"reponse": en_dict(outils.repondre(etat["question"]))}
@@ -92,7 +94,8 @@ def construire(outils: Outils, checkpointer: Any = None) -> Any:
         reponse = etat.get("reponse")
         return {
             "brouillon": redaction.rediger(etat["tri"], reponse),
-            "alertes": redaction.alertes(etat["tri"], etat.get("question", ""), reponse),
+            "alertes": redaction.alertes(etat["tri"], etat.get("question", ""), reponse,
+                                         etat.get("autres_questions", False)),
         }
 
     def valider(etat: Etat) -> dict:

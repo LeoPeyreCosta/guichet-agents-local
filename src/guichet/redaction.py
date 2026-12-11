@@ -15,30 +15,37 @@ import json
 from typing import Any
 
 CONSIGNE_QUESTION = (
-    "Tu lis le message qu'un habitant envoie à sa mairie. Écris, en une phrase, la question administrative à "
-    "laquelle la mairie doit répondre, comme on la poserait à un guide des démarches : garde les précisions "
-    "qui changent la réponse (âge, majeur ou mineur, première demande ou renouvellement, perte ou vol, en "
-    "France ou à l'étranger, nationalité, délai, type de travaux, surface). N'écris aucun nom, aucune "
-    "adresse, aucune étiquette entre crochets. Si le message ne pose aucune question à laquelle un guide des "
-    "démarches répondrait (un signalement à traiter sur place, une plainte, un remerciement), laisse « question » "
-    "vide."
+    "Tu lis le message qu'un habitant envoie à sa mairie. Écris la question principale qu'il pose, en une "
+    "seule phrase courte (25 mots au plus), sans mise en forme, comme on la taperait dans un guide des "
+    "démarches, par exemple : « Comment obtenir une carte européenne d'assurance maladie ? ». Garde "
+    "seulement les précisions du message qui changent la réponse (âge, majeur ou mineur, première demande "
+    "ou renouvellement, perte ou vol, né en France ou à l'étranger, surface, délai) ; n'ajoute rien que le "
+    "message ne dise pas. N'écris aucun nom, aucune adresse, aucune étiquette entre crochets. S'il pose "
+    "plusieurs questions, garde celle dont dépend la démarche et mets « autres_questions » à vrai. Si le "
+    "message ne pose aucune question à laquelle un guide des démarches répondrait (un signalement à traiter "
+    "sur place, une plainte, un remerciement), laisse « question » vide."
 )
 SCHEMA_QUESTION = {
     "type": "object",
-    "properties": {"question": {"type": "string"}},
-    "required": ["question"],
+    "properties": {"question": {"type": "string"}, "autres_questions": {"type": "boolean"}},
+    "required": ["question", "autres_questions"],
 }
 
 
-def extraire_question(texte: str, modeles: Any) -> str:
-    """La question administrative de la demande (pseudonymisée), ou une chaîne
-    vide si elle n'en pose pas ; une réponse illisible compte comme vide."""
+def extraire_question(texte: str, modeles: Any) -> tuple[str, bool]:
+    """(la question principale de la demande pseudonymisée, le message en
+    pose-t-il d'autres ?) ; question vide si la demande n'en pose pas. Une
+    réponse illisible compte comme vide."""
     echanges = [{"role": "system", "content": CONSIGNE_QUESTION}, {"role": "user", "content": texte}]
     try:
-        question = json.loads(modeles.repondre_json(echanges, SCHEMA_QUESTION)).get("question", "")
+        lu = json.loads(modeles.repondre_json(echanges, SCHEMA_QUESTION))
+        question, autres = lu.get("question", ""), lu.get("autres_questions", False)
     except (ValueError, AttributeError):
-        return ""
-    return " ".join(question.split()) if isinstance(question, str) else ""
+        return "", False
+    if not isinstance(question, str):
+        return "", False
+    question = " ".join(question.replace("**", "").replace("__", "").split()).strip("«» \"'")
+    return question, bool(autres) and bool(question)
 
 
 def rediger(tri: dict, reponse: dict | None) -> str:
@@ -60,7 +67,7 @@ def rediger(tri: dict, reponse: dict | None) -> str:
     return "\n".join(lignes)
 
 
-def alertes(tri: dict, question: str, reponse: dict | None) -> list[str]:
+def alertes(tri: dict, question: str, reponse: dict | None, autres_questions: bool = False) -> list[str]:
     """Ce que l'agent doit regarder avant de valider."""
     messages = []
     if tri["urgent"]:
@@ -69,6 +76,8 @@ def alertes(tri: dict, question: str, reponse: dict | None) -> list[str]:
         messages.append("Hors compétence de la commune selon le tri : indiquer l'organisme à contacter.")
     if not tri.get("extrait"):
         messages.append("Le tri n'a pas pu être rattaché à un passage de la demande : le vérifier.")
+    if question and autres_questions:
+        messages.append("Le message pose d'autres questions que celle comprise : y répondre aussi.")
     if question and reponse is not None and not reponse.get("reponse"):
         if reponse.get("refus"):
             messages.append("Aucune fiche lue ne répond à la question : réponse à écrire.")

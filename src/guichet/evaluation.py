@@ -147,6 +147,7 @@ class Resultat:
     attendu: str
     duree: float
     durees: dict[str, float]
+    autres_questions: bool = False
 
     @property
     def pseudonymisation_juste(self) -> bool:
@@ -203,6 +204,7 @@ def evaluer_une(graphe: Any, demande: DemandeAnnotee, fil: str) -> Resultat:
         avertissement=reponse.get("avertissement", ""), brouillon=etat.get("brouillon", ""),
         alertes=list(etat.get("alertes") or []), attendu=demande.attendu,
         duree=round(duree, 2), durees=dict(etat.get("durees") or {}),
+        autres_questions=bool(etat.get("autres_questions")),
     )
 
 

@@ -119,7 +119,16 @@ def test_chaine_sans_validation_demandee(outils, monkeypatch):
 
 def test_question_illisible_compte_comme_vide(outils):
     outils.modeles.question_illisible = True
-    assert redaction.extraire_question("Une question ?", outils.modeles) == ""
+    assert redaction.extraire_question("Une question ?", outils.modeles) == ("", False)
+
+
+def test_question_sans_mise_en_forme_et_autres_questions(outils):
+    # Le faux modèle renvoie la première question en gras : le gras est retiré.
+    question, autres = redaction.extraire_question("Où voter ? Et quand ?", outils.modeles)
+    assert (question, autres) == ("Où voter ?", True)
+    tri = {"service": "ETAT_CIVIL", "urgent": False, "extrait": "voter", "libelle": "État civil"}
+    assert any("autres questions" in a for a in redaction.alertes(tri, question, None, autres))
+    assert not any("autres questions" in a for a in redaction.alertes(tri, question, None, False))
 
 
 def test_alertes_du_brouillon():

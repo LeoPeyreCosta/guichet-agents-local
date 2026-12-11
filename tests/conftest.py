@@ -104,7 +104,8 @@ class FauxModeles:
             if self.question_illisible:
                 return "pas du JSON"
             phrases = re.findall(r"[^.!?]*\?", messages[-1]["content"])
-            return json.dumps({"question": phrases[0].strip() if phrases else ""}, ensure_ascii=False)
+            return json.dumps({"question": f"**{phrases[0].strip()}**" if phrases else "",
+                               "autres_questions": len(phrases) > 1}, ensure_ascii=False)
         if "citation" in proprietes:
             citation = "Une phrase qui ne figure dans aucune fiche du tout." if self.citation_fausse \
                 else self._premiere_phrase(messages)
