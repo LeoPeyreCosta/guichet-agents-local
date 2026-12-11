@@ -42,4 +42,41 @@ comptage (70/80 demandes sans fuite au lieu de 73/80).
 
 ## Contrôle (`controle/`, 60 demandes)
 
-<!-- CONTROLE -->
+Versé avant tout réglage (commit `0257a33`), mesuré **une seule fois** avec
+la version gelée `d5c73c9` : [`controle/resultats.jsonl`](controle/resultats.jsonl),
+journal [`controle/mesure.log`](controle/mesure.log).
+
+| Mesure | Contrôle |
+|---|---|
+| demandes sans donnée personnelle visible | 53/60 |
+| données encore visibles en entier / en partie | 7 / 2 sur 140 |
+| service juste | 59/60 |
+| urgences repérées / fausses alertes | 10/13 / 7 sur 47 |
+| question comprise, quand une fiche répond | 40/42 |
+| fiche attendue parmi les passages lus | 30/42 |
+| réponse gardée, quand une fiche répond / quand aucune ne répond | 5/42 / 0/18 |
+| source de la réponse parmi les fiches attendues | 4/5 |
+| temps par demande : moyen, médian, maximum | 16,1 s, 16,4 s, 24,4 s |
+
+Sur les 60 demandes : 11 sans question pour les fiches (signalements),
+19 refus (le modèle dit que les passages ne répondent pas), 25 réponses
+écartées par la prudence (15 sans phrase d'appui retrouvée, 9 dont la
+phrase ne couvre pas le cas, 1 appuyée sur le silence des passages),
+5 réponses gardées.
+
+### Relecture
+
+[`controle/relecture.csv`](controle/relecture.csv) : pour chaque demande, le
+verdict sur le brouillon (`juste` : envoyable tel quel ; `a_completer` :
+rien de faux, mais l'agent d'accueil doit ajouter quelque chose ; `faux`)
+et un commentaire. Le code proposait un verdict quand il pouvait le donner
+sans lire (accusé de réception seul) ; un agent d'IA distinct, qui n'avait
+pas accès au code ni aux autres mesures, a relu les 60 lignes, fiche à
+l'appui, et changé 2 propositions (c-031 et c-058 : une question ou un
+organisme manquaient).
+
+Résultat : 19 justes, 41 à compléter, 0 faux ; demande entière : 12 justes
+de bout en bout, 45 demandent une intervention de l'agent d'accueil, 3
+n'ont rien à corriger mais une donnée personnelle a été lue par les
+modèles (`guichet bilan controle/resultats.jsonl --relecture
+controle/relecture.csv`).
