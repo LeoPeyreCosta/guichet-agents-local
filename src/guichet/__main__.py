@@ -20,6 +20,14 @@ def _utf8() -> None:
             flux.reconfigure(encoding="utf-8")
 
 
+def _court(chemin: Path) -> str:
+    """Le chemin relatif au dépôt quand il y est (rien de la machine dans les journaux publiés)."""
+    try:
+        return Path(chemin).resolve().relative_to(RACINE.resolve()).as_posix()
+    except ValueError:
+        return Path(chemin).name
+
+
 class _Double:
     """Écrit le journal à l'écran et dans un fichier, ligne par ligne."""
 
@@ -145,7 +153,7 @@ def commande_evaluer(args: argparse.Namespace) -> None:
         args.journal.parent.mkdir(parents=True, exist_ok=True)
         journal = _Double(sys.stderr, args.journal.open("w", encoding="utf-8"))
     print(f"{len(demandes)} demandes ({args.jeu}) ; pseudonymisation {outils.reglages.modele_pseudonymisation}, "
-          f"tri {outils.reglages.modele_tri} + exemples {outils.reglages.exemples}, réponse "
+          f"tri {outils.reglages.modele_tri} + exemples {_court(outils.reglages.exemples)}, réponse "
           f"{outils.reglages.modele_reponse}, prudence {outils.reglages.prudence}", file=journal, flush=True)
     resultats = evaluation.evaluer(graphe, demandes, journal=journal)
     if isinstance(journal, _Double):
