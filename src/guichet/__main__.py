@@ -176,6 +176,20 @@ def commande_bilan(args: argparse.Namespace) -> None:
         evaluation.afficher_bilan(b)
 
 
+def commande_api(args: argparse.Namespace) -> None:
+    from . import api
+
+    with _Base(_outils()) as base:
+        serveur = api.creer_serveur(base.graphe, base.checkpointer, args.port)
+        print(f"API de la chaîne sur http://{api.HOTE}:{serveur.server_port} (Ctrl+C pour arrêter)", flush=True)
+        try:
+            serveur.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            serveur.server_close()
+
+
 def commande_serveur_mcp(args: argparse.Namespace) -> None:
     from .serveur_mcp import creer_serveur
 
@@ -229,6 +243,10 @@ def analyseur() -> argparse.ArgumentParser:
     c.add_argument("--relecture", type=Path)
     c.add_argument("--json", action="store_true")
     c.set_defaults(fonction=commande_bilan)
+
+    c = sous.add_parser("api", help="lancer l'API HTTP locale (pour n8n), sur 127.0.0.1")
+    c.add_argument("--port", type=int, default=8077)
+    c.set_defaults(fonction=commande_api)
 
     c = sous.add_parser("serveur-mcp", help="lancer le serveur MCP (stdio)")
     c.set_defaults(fonction=commande_serveur_mcp)

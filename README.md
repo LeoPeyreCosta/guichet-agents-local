@@ -17,6 +17,10 @@ copier le code ([Projets liés](#projets-liés)), de deux façons :
   tant qu'un agent d'accueil n'a pas accepté, corrigé ou rejeté le
   brouillon.
 
+Une petite API HTTP locale permet aussi de la piloter depuis un outil
+d'automatisation : deux workflows **n8n** d'exemple, essayés de bout en
+bout ([plus bas](#brancher-n8n)).
+
 **En bref**
 
 - **Tout tourne sur la machine** (Ollama, carte graphique de 10 Go) :
@@ -246,11 +250,61 @@ Réglages par variables d'environnement : `OLLAMA_URL` (par défaut
 `GUICHET_EXEMPLES`, `GUICHET_BASE`, `GUICHET_ENVOIS`
 ([`config.py`](src/guichet/config.py)).
 
+## Brancher n8n
+
+`guichet api` ouvre une API HTTP sur `127.0.0.1:8077`
+([`api.py`](src/guichet/api.py)), avec la même base que la ligne de
+commande (une demande soumise par l'API se valide aussi avec
+`guichet valider`) :
+
+| Requête | Effet |
+|---|---|
+| `POST /demandes` `{"texte": "...", "id": "d-42"}` | passe la demande dans la chaîne jusqu'à la validation ; renvoie ce que voit l'agent d'accueil (201) |
+| `GET /demandes` | demandes en attente de validation, urgentes en tête |
+| `POST /demandes/<id>/decision` `{"action": "accepter" \| "corriger" \| "rejeter", "texte": "...", "service": "..."}` | reprend la chaîne : envoi simulé ou traitement à la main |
+
+Erreurs en JSON : 400 (corps ou décision mal formés), 404 (aucune demande
+en attente sous cet identifiant), 409 (identifiant déjà utilisé), 500
+(chaîne en échec, par exemple Ollama arrêté).
+
+Deux workflows n8n d'exemple, dans [`exemples/n8n/`](exemples/n8n) :
+
+- **Guichet : nouvelle demande** : webhook `POST /webhook/guichet/demande`
+  → appel de l'API → si la chaîne a accepté la demande, branchement sur
+  l'urgence (champ `file` : `urgente` ou `normale`) → réponse ; sinon le
+  code et le message d'erreur de l'API sont renvoyés tels quels ;
+- **Guichet : décision de l'agent d'accueil** : webhook
+  `POST /webhook/guichet/decision` `{"id", "action", "texte", "service"}`
+  → décision transmise à l'API → réponse.
+
+Essayés le 11/12/2026 avec n8n 2.50.9 (paquet npm, Node 24), API et n8n sur
+la même machine, sur une poignée de demandes fictives : une demande de
+danger sur la voirie et une fuite de gaz sont parties dans la file
+urgente, une demande d'acte de naissance et une inscription à l'école dans
+la file normale ; acceptation, correction et rejet
+sont passés ; doublon (409), texte absent (400), correction sans texte
+(400) et identifiant inconnu (404) sont revenus avec le code de l'API.
+C'est un essai de branchement, pas une mesure : les chiffres de la chaîne
+sont ceux de l'[évaluation](#évaluation).
+
+```sh
+guichet api                                        # terminal 1
+npx n8n import:workflow --input=exemples/n8n/guichet-nouvelle-demande.json
+npx n8n import:workflow --input=exemples/n8n/guichet-decision.json
+npx n8n publish:workflow --id=GuichetDemande01
+npx n8n publish:workflow --id=GuichetDecision1
+N8N_LISTEN_ADDRESS=127.0.0.1 npx n8n start         # terminal 2
+curl -X POST http://127.0.0.1:5678/webhook/guichet/demande \
+     -H "Content-Type: application/json" -d '{"id": "d-1", "texte": "..."}'
+```
+
 ## Garanties
 
 - **Les messages restent sur la machine** quand la chaîne est utilisée en
   ligne de commande : ils ne sont envoyés qu'au serveur Ollama de
   `OLLAMA_URL`. Voir plus haut le cas d'un client MCP distant.
+- **L'API n'écoute que sur 127.0.0.1**, sans authentification : elle ne
+  doit pas être exposée hors de la machine.
 - **Rien n'est envoyé sans validation.** L'envoi est le seul chemin après
   une acceptation ou une correction ; il est simulé (fichier).
 - **Données hors du dépôt.** Le `.gitignore` exclut la base des demandes en
@@ -277,15 +331,21 @@ Réglages par variables d'environnement : `OLLAMA_URL` (par défaut
 - **Urgences de délai manquées**, fausses alertes sur un « URGENT » écrit.
 - **Le brouillon d'une urgence sociale reste un accusé de réception** : il
   ne donne pas les numéros d'urgence (115, 3919, 17), que l'agent
-  d'accueil doit ajouter.
+  d'accueil doit ajouter. Même chose, lors de l'essai avec n8n, pour une
+  fuite de gaz devant une école : urgente, mais classée hors compétence,
+  sans le numéro d'urgence gaz ni le 112.
 - **Lent** : 16 s par demande. D'après les durées par étape, l'essentiel est
   le passage d'un modèle à l'autre (mistral puis ministral-3) sur une carte
   de 10 Go qui ne garde pas les deux : l'étape « question », un seul
   échange, prend 9 s en médiane, l'étape « répondre », deux à trois
   échanges, 3 s.
 - **Un client MCP distant voit le message** avant l'outil (voir plus haut).
-- **L'envoi est simulé**, la validation se fait en ligne de commande : pas
-  d'interface, pas de messagerie branchée.
+- **L'envoi est simulé**, la validation se fait en ligne de commande ou
+  par l'API : pas d'interface, pas de messagerie branchée.
+- **n8n n'a été essayé que sur quelques demandes** et en local, sans
+  messagerie ni formulaire réel en amont. L'API traite une requête à la
+  fois (16 s par demande), sans authentification ni file d'attente ;
+  Docker n'a pas été utilisé.
 
 ## Structure
 
@@ -296,6 +356,7 @@ src/guichet/
   redaction.py     question posée, brouillon, alertes pour l'agent d'accueil
   chaine.py        le graphe LangGraph, l'interruption avant envoi
   serveur_mcp.py   le serveur MCP
+  api.py           l'API HTTP locale (pour n8n)
   evaluation.py    mesure par étape, relecture, bilan
   config.py        réglages
   __main__.py      ligne de commande
@@ -304,6 +365,7 @@ corpus/
   developpement/   demandes fictives de mise au point (et exemples du tri)
   controle/        demandes fictives de contrôle, versées avant tout réglage
 mesures/           résultats publiés, demande par demande, et relecture
+exemples/          déclaration MCP type, workflows n8n
 tests/             tests sans GPU ni modèle
 ```
 
@@ -314,10 +376,11 @@ python -m pip install -e ".[dev]"
 python -m pytest --cov
 ```
 
-50 tests, sans GPU ni réseau : de faux modèles remplacent Ollama. Ils couvrent la conversion des fiches, chaque outil, le graphe
+63 tests, sans GPU ni réseau : de faux modèles remplacent Ollama. Ils couvrent la conversion des fiches, chaque outil, le graphe
 (chemins urgent, sans question, hors compétence ; accepter, corriger,
 rejeter ; reprise de la validation dans un second processus via SQLite), le
-serveur MCP (en mémoire et sur stdio) et la mesure. La CI (Python 3.11 à
+serveur MCP (en mémoire et sur stdio), l'API HTTP (requêtes et codes
+d'erreur, sur un vrai port local) et la mesure. La CI (Python 3.11 à
 3.13) exécute aussi une analyse statique (pyflakes), une vérification des
 types (mypy) et exige au moins 85 % de couverture.
 

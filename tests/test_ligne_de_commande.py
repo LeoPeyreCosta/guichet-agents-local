@@ -99,3 +99,12 @@ def test_serveur_mcp(faux_outils, monkeypatch):
     monkeypatch.setattr("mcp.server.mcpserver.MCPServer.run", lambda self, transport: lances.append(transport))
     cli.main(["serveur-mcp"])
     assert lances == ["stdio"]
+
+
+def test_api(faux_outils, monkeypatch, capsys):
+    def arreter(self):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr("http.server.HTTPServer.serve_forever", arreter)
+    cli.main(["api", "--port", "0"])
+    assert "API de la chaîne sur http://127.0.0.1:" in capsys.readouterr().out

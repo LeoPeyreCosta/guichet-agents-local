@@ -1,0 +1,282 @@
+{
+  "id": "GuichetDemande01",
+  "name": "Guichet : nouvelle demande",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "guichet/demande",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "gd-webhook",
+      "name": "Message reçu",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "gd-webhook-w"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8077/demandes",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $json.body.id, texte: $json.body.texte }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 600000
+        }
+      },
+      "id": "gd-chaine",
+      "name": "Chaîne locale (jusqu'à la validation)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "gd-acceptee-c",
+              "leftValue": "={{ $json.statusCode }}",
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              },
+              "rightValue": 201
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "gd-acceptee",
+      "name": "Acceptée par la chaîne ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "gd-urgent-c",
+              "leftValue": "={{ $json.body.urgent }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "gd-urgent",
+      "name": "Urgent ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        720,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "gd-urgente-a",
+              "name": "file",
+              "value": "urgente",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "gd-urgente",
+      "name": "File urgente",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "gd-normale-a",
+              "name": "file",
+              "value": "normale",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "gd-normale",
+      "name": "File normale",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ id: $json.body.id, file: $json.file, service: $json.body.service, libelle: $json.body.libelle, urgent: $json.body.urgent, question: $json.body.question, alertes: $json.body.alertes, brouillon: $json.body.brouillon }) }}",
+        "options": {
+          "responseCode": 201
+        }
+      },
+      "id": "gd-reponse",
+      "name": "Réponse",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1200,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode }}"
+        }
+      },
+      "id": "gd-erreur",
+      "name": "Erreur de l'API",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        150
+      ]
+    }
+  ],
+  "connections": {
+    "Message reçu": {
+      "main": [
+        [
+          {
+            "node": "Chaîne locale (jusqu'à la validation)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chaîne locale (jusqu'à la validation)": {
+      "main": [
+        [
+          {
+            "node": "Acceptée par la chaîne ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Acceptée par la chaîne ?": {
+      "main": [
+        [
+          {
+            "node": "Urgent ?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Erreur de l'API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Urgent ?": {
+      "main": [
+        [
+          {
+            "node": "File urgente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "File normale",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "File urgente": {
+      "main": [
+        [
+          {
+            "node": "Réponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "File normale": {
+      "main": [
+        [
+          {
+            "node": "Réponse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
