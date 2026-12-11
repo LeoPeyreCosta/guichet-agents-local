@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "guichet": {
+      "command": "/chemin/vers/guichet-agents-local/.venv/bin/guichet",
+      "args": ["serveur-mcp"],
+      "env": {
+        "OLLAMA_URL": "http://127.0.0.1:11434"
+      }
+    }
+  }
+}
