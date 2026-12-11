@@ -1,0 +1,55 @@
+# Fiches « Particuliers » de service-public.gouv.fr retenues pour une mairie.
+# Un identifiant par ligne : un dossier (N…), dont toutes les fiches sont
+# gardées, ou une fiche seule (F…). Choisies d'après les démarches qui
+# passent par la mairie ou que ses agents doivent savoir orienter.
+
+# État civil et papiers
+N359    # Actes d'état civil
+N31784  # Livret de famille
+N31778  # Changement d'état civil
+N151    # Nom et prénom
+N15660  # Naissance et filiation
+N142    # Mariage
+N144    # Pacte civil de solidarité (Pacs)
+F1433   # Certificat de vie commune ou de concubinage
+N165    # Déclaration de décès, obsèques et sépulture
+N358    # Carte d'identité
+N360    # Passeport
+N365    # Certificat, copie, légalisation et conservation de documents
+F2191   # Attestation d'accueil
+
+# Citoyenneté
+N47     # Élections
+N24     # Recensement citoyen, JDC et service national
+
+# Urbanisme, voisinage, logement
+N319    # Autorisations d'urbanisme
+N31344  # Travaux (formalités)
+N31030  # Vie pratique en logement individuel (mitoyenneté, plantations)
+N356    # Troubles de voisinage
+N20356  # Risques sanitaires et sécurité du logement (insalubrité, péril)
+N31802  # Accéder à un logement social
+
+# Déchets
+N31125  # Déchets
+
+# Écoles
+N54     # École primaire (maternelle et élémentaire)
+N23493  # Obligation scolaire
+
+# Action sociale
+F17317  # Domiciliation des personnes sans domicile stable
+F245    # Personne âgée : aide pour rémunérer une aide à domicile
+F248    # Personne âgée : aide pour payer le portage des repas
+F32057  # Aides pour une personne âgée en situation de précarité
+F861    # Maltraitance sur une personne âgée
+
+# Animaux
+F32338  # Chien ou chat errant
+F1839   # Chien de catégorie
+F24028  # Morsure par un chien
+F35062  # Promener son chien sans laisse
+
+# Vie associative et fêtes
+F31613  # L'association organise un événement : fête, manifestation, vide-grenier
+F24345  # Buvette ou bar tenu par une association

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+# Index des fiches (embeddings) : se reconstruit avec « guichet indexer ».
+index.json
+index.tmp
+# Demandes en attente de validation et réponses envoyées : données d'usagers.
+guichet.sqlite*
+sortie/
+demandes/
