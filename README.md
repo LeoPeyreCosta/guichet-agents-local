@@ -127,6 +127,10 @@ client réel ([`tests/test_serveur_mcp.py`](tests/test_serveur_mcp.py)).
 
 ## Évaluation
 
+Mesures faites sur une seule carte graphique grand public (RTX 3080,
+10 Go), avec des modèles qui tiennent dans sa mémoire : voir
+[Matériel](#matériel).
+
 Méthode, la même que pour les outils assemblés ici :
 
 - **Deux jeux de demandes fictives annotées** ([`corpus/`](corpus/README.md)) :
@@ -210,6 +214,26 @@ Ce que disent ces chiffres :
   point.** Sur des jeux de cette taille, un tel écart vient des demandes
   elles-mêmes (celles du contrôle sont plus nettes) et non d'un progrès :
   le tri n'a pas été réglé.
+
+## Matériel
+
+Mesures faites sur une seule carte graphique grand public, NVIDIA RTX 3080
+(10 Go), sous Windows 11 avec Ollama, avec des modèles de taille modeste qui
+tiennent dans cette mémoire :
+
+- `mistral` 7B quantifié (4,4 Go) : pseudonymisation et tri ;
+- `ministral-3:8b` quantifié (6,0 Go) : question et réponse ;
+- `bge-m3` (1,2 Go) : recherche dans les fiches, exemples du tri.
+
+Les deux modèles de langue ne tiennent pas ensemble dans 10 Go : d'après les
+durées par étape, le passage de l'un à l'autre fait l'essentiel des 16 s par
+demande (voir [Limites](#limites)).
+
+**Des résultats liés à ce matériel.** Une installation professionnelle, avec
+plus de mémoire graphique, garderait les modèles chargés ensemble et
+permettrait de faire tourner des modèles plus grands, dont on peut attendre
+de meilleurs résultats et une chaîne plus rapide ; rien de cela n'a été
+mesuré ici.
 
 ## Installation
 
