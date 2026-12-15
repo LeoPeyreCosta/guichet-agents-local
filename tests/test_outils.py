@@ -56,6 +56,16 @@ def test_trieur_exclut_la_demande_de_ses_propres_exemples():
     assert "ex-1" not in tri.detail
 
 
+def test_trieur_calcule_les_delais():
+    """Une échéance dans les deux jours rend la demande urgente, même si le
+    modèle ne l'a pas vu ; une échéance lointaine n'y change rien."""
+    trieur = Trieur(FauxTri(), EXEMPLES, FauxEmbeddings())
+    proche = trieur.trier("Je dois refaire ma carte d'identité, le dossier est à rendre demain au plus tard.")
+    assert proche.service == "ETAT_CIVIL" and proche.urgent
+    assert "ex-1" in proche.detail and "échéance écrite" in proche.detail
+    assert not trieur.trier("Je dois refaire ma carte d'identité, le dossier est à rendre dans deux mois.").urgent
+
+
 def test_chercher_rend_des_sources_citables(outils):
     sources = outils.chercher("Où demander une carte d'identité ?", 2)
     assert len(sources) == 2

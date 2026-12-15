@@ -5,7 +5,8 @@ Chaque outil s'appuie sur un dépôt déjà publié, installé comme dépendance
 
 - pseudonymiser : ``pseudonymiseur`` (pseudonymisation-locale), règles
   vérifiables et modèle de langue local ;
-- trier : ``aiguilleur`` (tri-demandes-local), méthode « modèle + exemples » ;
+- trier : ``aiguilleur`` (tri-demandes-local), méthode « modèle + exemples »
+  et calcul des délais ;
 - chercher et répondre : ``rag_local`` (rag-local-souverain), recherche par
   embeddings dans les fiches, réponse appuyée sur une phrase retrouvée et
   prudence « couverture ».
@@ -25,6 +26,7 @@ from typing import Any, Protocol
 import aiguilleur
 import pseudonymiseur
 import rag_local
+from aiguilleur.delais import TrieurAvecDelais
 from aiguilleur.demandes import Demande
 from aiguilleur.llm import TrieurLLMExemples
 from aiguilleur.services import PAR_CODE
@@ -107,11 +109,13 @@ class _EmbeddingsEnCache:
 
 class Trieur:
     """Tri par le modèle de langue, à qui l'on montre les 5 demandes déjà
-    triées les plus proches (la meilleure méthode de tri-demandes-local)."""
+    triées les plus proches (la meilleure méthode de tri-demandes-local). Les
+    délais (« née samedi », « les inscriptions ferment demain ») sont calculés
+    par le code : une échéance dans les deux jours rend la demande urgente."""
 
     def __init__(self, client: aiguilleur.llm.ClientLLM, exemples: list[Demande],
                  embeddings: aiguilleur.voisins.ClientEmbeddings) -> None:
-        self.methode = TrieurLLMExemples(client, exemples, _EmbeddingsEnCache(embeddings))
+        self.methode = TrieurAvecDelais(TrieurLLMExemples(client, exemples, _EmbeddingsEnCache(embeddings)))
 
     def trier(self, texte: str, identifiant: str = "") -> TriDemande:
         """``identifiant`` : une demande qui figure parmi les exemples sous le
