@@ -48,17 +48,28 @@ def extraire_question(texte: str, modeles: Any) -> tuple[str, bool]:
     return question, bool(autres) and bool(question)
 
 
-def rediger(tri: dict, reponse: dict | None) -> str:
+def rediger(tri: dict, reponse: dict | None, question: str = "") -> str:
     """Le brouillon : ``tri`` et ``reponse`` sont les dictionnaires de
-    ``outils.TriDemande`` et ``outils.ReponseAppuyee``."""
+    ``outils.TriDemande`` et ``outils.ReponseAppuyee``.
+
+    La question comprise est écrite avant la réponse : le modèle répond à
+    cette question-là, pas aux mots de l'usager, et un « Oui » peut vouloir
+    dire l'inverse de ce qu'il demandait (« Est-ce légal ? »)."""
     lignes = ["Madame, Monsieur,", ""]
-    if tri["service"] == "AUTRE":
+    if tri["service"] == "AUTRE" and not question:
+        # Un remerciement, ou une plainte dont la question n'a pas été comprise : ne pas
+        # affirmer que la demande est hors compétence, le dire sous condition.
+        lignes.append("Nous avons bien reçu votre message et vous en remercions. S'il appelle une démarche qui ne "
+                      "relève pas de la commune, l'agent qui vous répond vous indiquera l'organisme à contacter.")
+    elif tri["service"] == "AUTRE":
         lignes.append("Nous avons bien reçu votre message. Votre demande ne relève pas des compétences de la "
                       "commune : l'agent qui vous répond vous indiquera l'organisme à contacter.")
     else:
         lignes.append(f"Nous avons bien reçu votre message, transmis au service « {tri['libelle']} ».")
     if reponse and reponse.get("reponse"):
         source = reponse["source"]
+        if question:
+            lignes += ["", f"Vous souhaitez savoir : « {question} »"]
         lignes += ["", reponse["reponse"], "",
                    f"Source : service-public.gouv.fr, fiche « {source['titre']} » ({source['adresse']})."]
     elif tri["service"] != "AUTRE":

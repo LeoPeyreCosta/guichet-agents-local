@@ -93,7 +93,7 @@ def construire(outils: Outils, checkpointer: Any = None) -> Any:
     def rediger(etat: Etat) -> dict:
         reponse = etat.get("reponse")
         return {
-            "brouillon": redaction.rediger(etat["tri"], reponse),
+            "brouillon": redaction.rediger(etat["tri"], reponse, etat.get("question", "")),
             "alertes": redaction.alertes(etat["tri"], etat.get("question", ""), reponse,
                                          etat.get("autres_questions", False)),
         }

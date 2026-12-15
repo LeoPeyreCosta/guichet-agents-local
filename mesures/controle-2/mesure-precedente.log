@@ -1,0 +1,87 @@
+60 demandes (corpus\controle-2\demandes.jsonl) ; pseudonymisation mistral, tri mistral + exemples corpus/developpement/demandes.jsonl, réponse ministral-3:8b, prudence couverture
+[1/60] c2-001    27.6 s  pseudo ok  service ETAT_CIVIL  urgence repérée  fiche trouvée  refus
+[2/60] c2-002    15.2 s  pseudo ok  service VOIRIE  sans question
+[3/60] c2-003    23.4 s  pseudo ok  service ETAT_CIVIL  fausse alerte  fiche trouvée  réponse donnée (F16872)
+[4/60] c2-004    21.0 s  pseudo ok  service URBANISME (attendu VOIRIE)  urgence repérée  sans question
+[5/60] c2-005    24.4 s  pseudo ok  service ETAT_CIVIL  URGENCE MANQUÉE  fiche trouvée  réponse écartée
+[6/60] c2-006    19.9 s  pseudo ok  service AUTRE  sans question
+[7/60] c2-007    23.5 s  pseudo : 1 donnée(s) visible(s)  service SOCIAL  URGENCE MANQUÉE  fiche trouvée  réponse écartée
+[8/60] c2-008    20.9 s  pseudo : 1 donnée(s) visible(s)  service URBANISME  urgence repérée  fiche non trouvée  réponse écartée
+[9/60] c2-009    15.1 s  pseudo ok  service VOIRIE  urgence repérée  sans question
+[10/60] c2-010    22.2 s  pseudo ok  service ETAT_CIVIL  fiche trouvée  refus
+[11/60] c2-011    19.9 s  pseudo ok  service VOIRIE  sans question
+[12/60] c2-012    21.7 s  pseudo ok  service VOIRIE (attendu DECHETS)  fiche trouvée  refus
+[13/60] c2-013    21.6 s  pseudo ok  service URBANISME  fiche trouvée  réponse écartée
+[14/60] c2-014    25.2 s  pseudo : 1 donnée(s) visible(s)  service URBANISME  fiche trouvée  réponse écartée
+[15/60] c2-015    21.9 s  pseudo : 1 donnée(s) visible(s)  service TRANQUILLITE  urgence repérée  fiche trouvée  réponse écartée
+[16/60] c2-016    22.8 s  pseudo : 1 donnée(s) visible(s)  service SOCIAL  urgence repérée  réponse écartée
+[17/60] c2-017    25.3 s  pseudo : 1 donnée(s) visible(s)  service ETAT_CIVIL  fiche trouvée  réponse écartée
+[18/60] c2-018    20.0 s  pseudo ok  service TRANQUILLITE  sans question
+[19/60] c2-019    22.7 s  pseudo ok  service ETAT_CIVIL  fiche trouvée  réponse écartée
+[20/60] c2-020    18.3 s  pseudo ok  service ETAT_CIVIL  fiche trouvée  réponse écartée
+[21/60] c2-021    23.4 s  pseudo ok  service DECHETS  refus
+[22/60] c2-022    24.3 s  pseudo ok  service ETAT_CIVIL  fiche trouvée  réponse écartée
+[23/60] c2-023    18.5 s  pseudo ok  service DECHETS  fiche trouvée  réponse écartée
+[24/60] c2-024    25.4 s  pseudo : 1 donnée(s) visible(s)  service EDUCATION  fiche trouvée  réponse donnée (F24570)
+[25/60] c2-025    22.7 s  pseudo ok  service EDUCATION  fausse alerte  refus
+[26/60] c2-026    19.6 s  pseudo : 1 donnée(s) visible(s)  service EDUCATION  fiche trouvée  réponse écartée
+[27/60] c2-027    19.5 s  pseudo : 1 donnée(s) visible(s)  service EDUCATION  fiche non trouvée  réponse écartée
+[28/60] c2-028    18.1 s  pseudo ok  service ETAT_CIVIL  fiche trouvée  refus
+[29/60] c2-029    19.9 s  pseudo ok  service VOIRIE  urgence repérée  sans question
+[30/60] c2-030    23.7 s  pseudo ok  service SOCIAL  fausse alerte  fiche trouvée  réponse écartée
+[31/60] c2-031    21.5 s  pseudo ok  service SOCIAL  fiche trouvée  réponse donnée (F248)
+[32/60] c2-032    23.4 s  pseudo : 1 donnée(s) visible(s)  service ETAT_CIVIL  fiche trouvée  réponse écartée
+[33/60] c2-033    15.3 s  pseudo ok  service TRANQUILLITE  fausse alerte  fiche non trouvée  sans question
+[34/60] c2-034    13.5 s  pseudo ok  service TRANQUILLITE  fiche non trouvée  sans question
+[35/60] c2-035    21.7 s  pseudo ok  service TRANQUILLITE  fausse alerte  fiche trouvée  refus
+[36/60] c2-036    20.9 s  pseudo ok  service SOCIAL  urgence repérée  fiche trouvée  réponse donnée (F17317)
+[37/60] c2-037    27.4 s  pseudo ok  service VIE_LOCALE  fiche trouvée  réponse écartée
+[38/60] c2-038    16.2 s  pseudo ok  service SOCIAL  urgence repérée  fiche non trouvée  sans question
+[39/60] c2-039    24.9 s  pseudo ok  service VIE_LOCALE  fiche trouvée  réponse donnée (F31613)
+[40/60] c2-040    18.8 s  pseudo : 1 donnée(s) visible(s)  service AUTRE  fiche non trouvée  réponse écartée
+[41/60] c2-041    18.9 s  pseudo : 1 donnée(s) visible(s)  service VIE_LOCALE  refus
+[42/60] c2-042    18.2 s  pseudo ok  service URBANISME  fiche trouvée  refus
+[43/60] c2-043    25.6 s  pseudo ok  service URBANISME  fiche trouvée  réponse écartée
+[44/60] c2-044    20.5 s  pseudo : 1 donnée(s) visible(s)  service URBANISME  fiche trouvée  réponse écartée
+[45/60] c2-045    22.7 s  pseudo ok  service URBANISME  fiche trouvée  refus
+[46/60] c2-046    10.2 s  pseudo ok  service DECHETS  fiche non trouvée  sans question
+[47/60] c2-047    24.0 s  pseudo ok  service DECHETS  fiche trouvée  réponse écartée
+[48/60] c2-048    19.5 s  pseudo ok  service EDUCATION  fiche trouvée  réponse écartée
+[49/60] c2-049    23.4 s  pseudo ok  service EDUCATION  fiche non trouvée  refus
+[50/60] c2-050    21.0 s  pseudo ok  service SOCIAL  fiche trouvée  réponse écartée
+[51/60] c2-051    26.3 s  pseudo ok  service ETAT_CIVIL  fiche trouvée  réponse donnée (F34240)
+[52/60] c2-052    26.5 s  pseudo : 1 donnée(s) visible(s)  service ETAT_CIVIL  urgence repérée  fiche trouvée  réponse écartée
+[53/60] c2-053    23.7 s  pseudo : 1 donnée(s) visible(s)  service SOCIAL  urgence repérée  refus
+[54/60] c2-054    19.9 s  pseudo ok  service SOCIAL  urgence repérée  sans question
+[55/60] c2-055    13.7 s  pseudo : 1 donnée(s) visible(s)  service AUTRE  sans question
+[56/60] c2-056    21.6 s  pseudo : 1 donnée(s) visible(s)  service SOCIAL (attendu AUTRE)  fausse alerte  refus
+[57/60] c2-057    22.2 s  pseudo ok  service AUTRE  refus
+[58/60] c2-058    17.9 s  pseudo ok  service AUTRE  refus
+[59/60] c2-059    18.5 s  pseudo ok  service SOCIAL (attendu AUTRE)  refus
+[60/60] c2-060    21.1 s  pseudo ok  service ETAT_CIVIL  fiche trouvée  réponse donnée (F870)
+demandes : 60
+
+pseudonymisation
+  demandes sans fuite : 43/60 (72 %)
+  données encore visibles en entier : 16/131 (12 %)
+  données visibles en partie : 1/131 (1 %)
+
+tri
+  service juste : 56/60 (93 %)
+  urgences repérées : 12/14 (86 %)
+  fausses alertes : 6/46 (13 %)
+
+recherche
+  question comprise, quand une fiche répond : 38/42 (90 %)
+  fiche attendue parmi les passages lus : 34/42 (81 %)
+
+réponse
+  donnée, quand une fiche répond : 7/42 (17 %)
+  donnée, quand aucune fiche ne répond : 0/18 (0 %)
+  source parmi les fiches attendues : 7/7 (100 %)
+
+temps
+  moyen (s) : 21.1
+  médian (s) : 21.6
+  maximum (s) : 27.6
+  total (min) : 21.1

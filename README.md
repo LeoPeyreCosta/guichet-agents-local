@@ -28,18 +28,22 @@ bout ([plus bas](#brancher-n8n)).
   à étapes fixes orchestré par **LangGraph**, arrêt obligatoire avant
   l'envoi ; un **serveur MCP** écrit avec le SDK Python officiel, testé
   avec un client MCP.
-- **Mesurée une seule fois** sur 60 demandes fictives de contrôle, versées
-  avant tout réglage : service juste **59/60**, urgences repérées
-  **10/13** (7 fausses alertes sur 47), **53/60** demandes sans donnée
-  personnelle lue par les modèles.
-- **Brouillons relus un à un** : **19/60 envoyables tels quels, 41 à
-  compléter, aucun faux**. La chaîne répond rarement : une réponse tirée
-  des fiches n'est gardée que **5 fois sur 42** ; sinon le modèle dit que
-  les passages ne répondent pas, ou la prudence du RAG écarte sa réponse,
-  et l'agent d'accueil l'écrit.
-- **Demande entière : 12/60 justes de bout en bout, 45/60 demandent une
-  intervention de l'agent d'accueil.** 16 s par demande. Limites
-  [plus bas](#limites).
+- **Mesurée sur 60 demandes neuves**, versées avant d'être mesurées, une
+  seule fois (15 décembre) : service juste **56/60**, urgences repérées
+  **12/14** (6 fausses alertes sur 46), **50/60** demandes sans donnée
+  personnelle lue par les modèles (43 avec la version précédente).
+- **Elle trie et prépare, elle ne répond pas à la place de l'agent
+  d'accueil.** La bonne fiche est parmi les passages qu'il a sous les yeux
+  **36 fois sur 42**, mais une réponse toute faite n'est gardée que 5 fois :
+  les vérifications écartent le reste, souvent faux ou mal appuyé.
+- **Brouillons relus un à un** : 9/60 envoyables tels quels, 49 à compléter,
+  **2 faux**, dont un « Oui » qui répondait à la question reformulée et non à
+  celle de l'usagère (corrigé depuis). Demande entière : 6/60 justes de bout
+  en bout. D'où la validation obligatoire avant tout envoi.
+- Le premier contrôle (60 autres demandes, 11 décembre) donnait 59/60,
+  10/13, 53/60, 19 brouillons envoyables et aucun faux : d'un jeu à l'autre,
+  les chiffres bougent beaucoup. Détail et limites
+  [plus bas](#évaluation).
 
 ## Le problème
 
@@ -73,15 +77,16 @@ demande ─→ pseudonymiser ─→ trier ─┬─ urgent ─→ alerter ─┐
 | alerter | une demande urgente est marquée pour passer en tête de la file de validation | code |
 | question | la question principale du message, en une phrase courte (vide pour un simple signalement), et s'il en pose d'autres | ministral-3 8B |
 | répondre | réponse tirée des fiches, avec la phrase qui l'appuie ; écartée si cette phrase n'est pas retrouvée ou ne couvre pas le cas | [rag-local-souverain](https://github.com/LeoPeyreCosta/rag-local-souverain), prudence « couverture » : ministral-3 8B + bge-m3 |
-| rédiger | le brouillon : un cadre fixe écrit par le code (accusé de réception, service, politesse) autour de la seule réponse vérifiée et de sa source | code |
+| rédiger | le brouillon : un cadre fixe écrit par le code (accusé de réception, service, politesse) autour de la question comprise, de la seule réponse vérifiée et de sa source | code |
 | valider | **interruption** : l'agent d'accueil voit le message d'origine, le service, l'urgence, la phrase citée et le brouillon, puis accepte, corrige ou rejette | LangGraph (`interrupt`) |
 | envoyer | **simulé** : la réponse validée est écrite dans un fichier | code |
 
 Choix de conception :
 
 - **Le modèle ne rédige pas le courrier.** Un brouillon libre lu en vitesse
-  par un agent d'accueil pressé peut faire passer une erreur. Ici, la
-  seule phrase qui vient d'un modèle est la réponse appuyée sur une fiche, après les
+  par un agent d'accueil pressé peut faire passer une erreur. Ici, seules
+  deux choses viennent d'un modèle : la question telle qu'il l'a comprise,
+  écrite comme telle, et la réponse appuyée sur une fiche, après les
   contrôles du RAG ; quand elle est écartée, le brouillon dit que le
   service répondra, et l'agent d'accueil sait qu'il doit écrire la
   réponse.
@@ -133,87 +138,98 @@ Mesures faites sur une seule carte graphique grand public (RTX 3080,
 
 Méthode, la même que pour les outils assemblés ici :
 
-- **Deux jeux de demandes fictives annotées** ([`corpus/`](corpus/README.md)) :
-  80 de mise au point, 60 de contrôle. Pour chacune : service attendu,
+- **Trois jeux de demandes fictives annotées** ([`corpus/`](corpus/README.md)) :
+  80 de mise au point, deux contrôles de 60. Pour chacune : service attendu,
   urgence, fiches qui répondent (aucune pour un simple signalement),
   données personnelles à masquer, ce qu'une bonne réponse devrait dire.
-  Ils ont été écrits par deux agents d'IA distincts, sans accès au code ni
-  à l'autre jeu.
-- **Le contrôle a été versé avant tout réglage** (historique git), puis
-  mesuré **une seule fois**, code gelé. La chaîne a été réglée sur la mise
-  au point seulement : trois versions de la consigne qui extrait la
-  question, une retenue ([`mesures/`](mesures/README.md)).
+  Ils ont été écrits par des agents d'IA distincts, sans accès au code ni
+  aux autres jeux.
+- **Chaque contrôle est versé avant d'être mesuré** (historique git), puis
+  passé **une seule fois** par version, code gelé. Les réglages se font sur
+  la mise au point seulement ([`mesures/`](mesures/README.md)).
+- **Le second contrôle compare deux versions** sur les mêmes demandes, le
+  même jour : celle du 11 décembre, et celle du 15, qui reprend les
+  dernières versions des trois outils (numéros de dossier de forme libre
+  masqués, délais calculés par le code, recherche par le sens et par les
+  mots).
 - **Chaque étape est comptée séparément**, puis la demande entière, après
   relecture de chaque brouillon.
 
 Résultats par étape :
 
-| Étape | Mesure | Contrôle (60) | Mise au point (80) |
+| Étape | Mesure | Second contrôle (60), version du 11 décembre | **Second contrôle (60), version actuelle** | Premier contrôle (60), version du 11 décembre |
+|---|---|---|---|---|
+| pseudonymiser | demandes sans aucune donnée personnelle visible | 43/60 | **50/60** | 53/60 |
+| | données encore visibles en entier, ou en partie | 16 et 1 sur 131 | **9 et 1 sur 131** | 7 et 2 sur 140 |
+| trier | service juste | 56/60 | **56/60** | 59/60 |
+| | urgences repérées | 12/14 | **12/14** | 10/13 |
+| | fausses alertes | 6/46 | **6/46** | 7/47 |
+| question | question comprise, quand une fiche répond | 38/42 | **38/42** | 40/42 |
+| chercher | fiche attendue parmi les 4 passages lus | 34/42 | **36/42** | 30/42 |
+| répondre | réponse gardée, quand une fiche répond | 7/42 | **5/42** | 5/42 |
+| | réponse gardée, quand aucune fiche ne répond | 0/18 | **0/18** | 0/18 |
+| | source de la réponse parmi les fiches attendues | 7/7 | **5/5** | 4/5 |
+| | temps par demande, moyen (maximum) | 21 s (28 s) | **21 s (33 s)** | 16 s (24 s) |
+
+**Relecture des brouillons** (un verdict et un commentaire par demande, dans
+[`mesures/`](mesures/README.md)), faite par un agent d'IA distinct, fiche à
+l'appui, sans accès au code ; pour le second contrôle, les deux versions
+étaient mêlées. « Envoyable » : rien de faux et ce que le message appelle (un
+accusé de réception au bon service suffit pour un signalement ; une question
+à laquelle une fiche répond demande la réponse).
+
+| | Second contrôle, version du 11 décembre | **Second contrôle, version actuelle** | Premier contrôle |
 |---|---|---|---|
-| pseudonymiser | demandes sans aucune donnée personnelle visible | **53/60** | 73/80 |
-| | données encore visibles en entier, ou en partie | 7 et 2 sur 140 | 4 et 3 sur 181 |
-| trier | service juste | **59/60** | 66/80 |
-| | urgences repérées | **10/13** | 15/19 |
-| | fausses alertes | 7/47 | 10/61 |
-| question | question comprise, quand une fiche répond | 40/42 | 52/55 |
-| chercher | fiche attendue parmi les 4 passages lus | **30/42** | 44/55 |
-| répondre | réponse gardée, quand une fiche répond | **5/42** | 11/55 |
-| | réponse gardée, quand aucune fiche ne répond | 0/18 | 0/25 |
-| | source de la réponse parmi les fiches attendues | 4/5 | 11/11 |
-| | temps par demande, moyen (maximum) | 16 s (24 s) | 16 s (24 s) |
+| brouillon envoyable tel quel | 9 | **9** | 19 |
+| brouillon à compléter (réponse à écrire, organisme à nommer, autre question) | 48 | **49** | 41 |
+| brouillon faux ou trompeur | 3 | **2** | 0 |
+| demande entière juste : pas de fuite, bon service, bonne urgence, brouillon envoyable | 5 | **6** | 12 |
 
-**Relecture des brouillons du contrôle**
-([`mesures/controle/relecture.csv`](mesures/controle/relecture.csv) : un
-verdict et un commentaire par demande), faite par un agent d'IA distinct,
-fiche à l'appui, sans accès au code. « Envoyable » : rien de faux et ce que
-le message appelle (un accusé de réception au bon service suffit pour un
-signalement ; une question à laquelle une fiche répond demande la réponse).
+Les deux brouillons faux de la version actuelle :
 
-| Brouillon | Contrôle (60) |
-|---|---|
-| envoyable tel quel | **19** (16 des 18 demandes sans fiche, 3 des 42 avec) |
-| à compléter (réponse à écrire, organisme à nommer, autre question) | 41 |
-| faux ou trompeur | **0** |
+- c2-024 : une habitante demande s'il est légal de réserver la cantine aux
+  enfants dont les parents travaillent. La chaîne reformule (« un enfant
+  peut-il être inscrit si son parent est au chômage ? »), répond « Oui » avec
+  la bonne règle, et le brouillon ne montrait pas la reformulation : lu tel
+  quel, il dit l'inverse de la fiche ;
+- c2-006 : un message de remerciement recevait « votre demande ne relève pas
+  des compétences de la commune ».
 
-| Demande entière | Contrôle (60) |
-|---|---|
-| juste de bout en bout : pas de fuite, bon service, bonne urgence, brouillon envoyable | **12** |
-| intervention de l'agent d'accueil : brouillon à compléter, service ou urgence à corriger | **45** |
-| rien à corriger, mais une donnée personnelle lue par les modèles | 3 |
-
-Verdicts discutables relevés par le relecteur : c-014, réponse juste sur le
-fond mais dont la première phrase est confuse, comptée « à compléter » et
-non « faux » ; c-024, juste mais appuyée sur une fiche voisine (sous-sols
-et combles) plutôt que celle des garages ; c-045 et c-046 (famille sans
-logement, violences conjugales), comptés envoyables comme accusés de
-réception (et donc parmi les 12 justes de bout en bout) alors qu'on
-attendrait aussi les numéros d'urgence.
+**Corrigés après cette mesure**, sans nouvelle mesure : le brouillon écrit
+désormais la question comprise avant la réponse, et n'affirme plus qu'un
+message sans question comprise est hors compétence ; les codes de permis dont le département est écrit
+sur deux chiffres (3 des 10 demandes avec fuite) sont masqués ; « mardi 15 »
+sans le mois est lu comme une date. Les chiffres ci-dessus sont ceux d'avant
+ces corrections.
 
 Ce que disent ces chiffres :
 
-- **Ce qui manque, c'est surtout la réponse.** La bonne fiche est lue 7
-  fois sur 10, mais la prudence du RAG (une phrase des fiches doit appuyer
-  la réponse, et un second échange doit juger qu'elle couvre le cas posé)
-  écarte la plupart des réponses : sur le contrôle, 25 écartées, 19 refus
-  (le modèle dit que les passages ne répondent pas), 5 gardées. Écarter
-  coûte des réponses justes ; c'est le choix fait dans
-  [rag-local-souverain](https://github.com/LeoPeyreCosta/rag-local-souverain),
-  où inventer a été jugé plus grave que se taire. Ici, l'agent d'accueil
-  écrit alors la réponse lui-même, avec les passages lus sous les yeux.
-- **Les trois urgences manquées sont des urgences de délai** (mariage,
-  scrutin, recours qui expirent dans deux jours), que rien dans le message
-  ne présente comme urgentes ; trois des sept fausses alertes viennent d'un
-  « URGENT » écrit par l'usager sans motif. C'était déjà la limite du tri
-  mesuré seul.
-- **Les fuites sont surtout des numéros de dossier** de forme libre
-  (permis de construire, demande de logement social, allocataire,
-  réservation : 4 des 7 demandes), puis des noms : une signature entière,
-  un nom de famille seul (« M. et Mme … »), la variante sans accent d'un
-  nom masqué.
-- **Le service est juste à 98 % sur le contrôle contre 82 % en mise au
-  point.** Sur des jeux de cette taille, un tel écart vient des demandes
-  elles-mêmes (celles du contrôle sont plus nettes) et non d'un progrès :
-  le tri n'a pas été réglé.
+- **Les numéros de dossier sont mieux masqués** : 10 demandes avec une
+  donnée visible au lieu de 17. Il reste surtout des noms (6 demandes sur
+  10 : une signature entière, un prénom seul) que le modèle n'a pas vus.
+- **Le calcul des délais ne change pas le total.** Il repère une déclaration
+  de naissance que le modèle ne voyait pas urgente (c2-005), mais dans la
+  même passe le modèle en manque une autre qu'il avait vue (c2-052, un refus
+  d'inscription électorale). Le code connaissait ce délai : il n'a pas su
+  lire « nous sommes mardi 15 », sans le mois. L'autre urgence manquée, un
+  renouvellement de demande de logement (c2-007), n'est pas dans sa liste.
+  Aucune fausse alerte ajoutée.
+- **Une meilleure recherche ne suffit pas.** Seule, elle fait gagner dix
+  réponses justes sur 76 dans
+  [rag-local-souverain](https://github.com/LeoPeyreCosta/rag-local-souverain) ;
+  ici, la bonne fiche est lue deux fois de plus et aucune réponse de plus
+  n'est gardée (5 au lieu de 7, un écart trop petit pour conclure). Les
+  habitants demandent « comment faire » : le petit modèle répond par des
+  listes de pièces et d'étapes qu'une seule phrase des fiches ne peut pas
+  appuyer. Sur la mise au point, la plupart des réponses écartées étaient
+  fausses ou incomplètes : les vérifications font leur travail.
+- **Deux contrôles écrits de la même façon donnent des résultats
+  différents** : 19 brouillons envoyables au premier, 9 au second. L'écart
+  vient surtout des demandes sans fiche (16 envoyables sur 18, puis 8 sur
+  18) : le second jeu en compte davantage hors compétence de la commune, où
+  l'agent d'accueil doit nommer le bon organisme, et les deux relectures
+  n'ont pas forcément la même sévérité. Seule la comparaison de deux versions
+  sur les mêmes demandes dit ce qu'apporte un changement.
 
 ## Matériel
 
@@ -226,8 +242,8 @@ tiennent dans cette mémoire :
 - `bge-m3` (1,2 Go) : recherche dans les fiches, exemples du tri.
 
 Les deux modèles de langue ne tiennent pas ensemble dans 10 Go : d'après les
-durées par étape, le passage de l'un à l'autre fait l'essentiel des 16 s par
-demande (voir [Limites](#limites)).
+durées par étape, le passage de l'un à l'autre fait l'essentiel des 16 à 21 s
+par demande (voir [Limites](#limites)).
 
 **Des résultats liés à ce matériel.** Une installation professionnelle, avec
 plus de mémoire graphique, garderait les modèles chargés ensemble et
@@ -339,26 +355,32 @@ curl -X POST http://127.0.0.1:5678/webhook/guichet/demande \
 - **Des demandes fictives**, écrites et annotées par des agents d'IA,
   plus propres que de vrais messages (pas de pièce jointe, une commune
   fictive par jeu, des cas choisis pour couvrir les neuf services). Les
-  chiffres portent sur 60 demandes : une demande vaut près de 2 points.
+  chiffres portent sur deux fois 60 demandes : une demande vaut près de 2
+  points, et les deux jeux ne donnent pas les mêmes résultats.
 - **La relecture des brouillons a été faite par un agent d'IA**, fiche à
   l'appui, pas par un agent de mairie.
-- **Peu de réponses** : 5 fois sur 42 quand une fiche répond. La chaîne
-  trie et prépare ; la plupart des réponses restent à écrire.
+- **Peu de réponses** : 5 fois sur 42 quand une fiche répond, sur les deux
+  contrôles. La chaîne trie et prépare ; la plupart des réponses restent à
+  écrire.
+- **Des brouillons parfois faux** : 2 sur 60 au second contrôle. La
+  validation par un agent d'accueil n'est pas une formalité.
 - **Une seule question par message** est envoyée aux fiches ; une alerte
   prévient l'agent d'accueil quand le message en pose d'autres.
 - **Les fiches sont nationales** : elles ne connaissent ni le plan local
   d'urbanisme, ni les horaires de la déchetterie, ni les tarifs des salles
   de la commune.
-- **Pseudonymisation incomplète** : numéros de dossier de forme libre, noms
-  isolés ou écrits autrement ; les dates (y compris de naissance), les
+- **Pseudonymisation incomplète** : 10 demandes sur 60 laissent voir une
+  donnée, surtout des noms isolés ou écrits autrement ; les dates (y compris de naissance), les
   lieux et les organismes restent visibles par choix.
-- **Urgences de délai manquées**, fausses alertes sur un « URGENT » écrit.
+- **Urgences de délai manquées** quand le délai légal n'est pas dans la liste
+  du code (dix délais), fausses alertes sur un « URGENT » écrit.
 - **Le brouillon d'une urgence sociale reste un accusé de réception** : il
   ne donne pas les numéros d'urgence (115, 3919, 17), que l'agent
   d'accueil doit ajouter. Même chose, lors de l'essai avec n8n, pour une
   fuite de gaz devant une école : urgente, mais classée hors compétence,
   sans le numéro d'urgence gaz ni le 112.
-- **Lent** : 16 s par demande. D'après les durées par étape, l'essentiel est
+- **Lent** : 16 s par demande le 11 décembre, 21 s le 15 sur un poste où
+  d'autres logiciels occupaient une partie de la carte. D'après les durées par étape, l'essentiel est
   le passage d'un modèle à l'autre (mistral puis ministral-3) sur une carte
   de 10 Go qui ne garde pas les deux : l'étape « question », un seul
   échange, prend 9 s en médiane, l'étape « répondre », deux à trois
@@ -368,7 +390,7 @@ curl -X POST http://127.0.0.1:5678/webhook/guichet/demande \
   par l'API : pas d'interface, pas de messagerie branchée.
 - **n8n n'a été essayé que sur quelques demandes** et en local, sans
   messagerie ni formulaire réel en amont. L'API traite une requête à la
-  fois (16 s par demande), sans authentification ni file d'attente ;
+  fois, sans authentification ni file d'attente ;
   Docker n'a pas été utilisé.
 
 ## Structure
@@ -387,7 +409,8 @@ src/guichet/
 corpus/
   fiches/          336 fiches service-public.gouv.fr (Licence Ouverte) et leur sélection
   developpement/   demandes fictives de mise au point (et exemples du tri)
-  controle/        demandes fictives de contrôle, versées avant tout réglage
+  controle/        premier contrôle, versé avant tout réglage
+  controle-2/      second contrôle, versé avant d'être mesuré
 mesures/           résultats publiés, demande par demande, et relecture
 exemples/          déclaration MCP type, workflows n8n
 tests/             tests sans GPU ni modèle
@@ -400,7 +423,9 @@ python -m pip install -e ".[dev]"
 python -m pytest --cov
 ```
 
-63 tests, sans GPU ni réseau : de faux modèles remplacent Ollama. Ils couvrent la conversion des fiches, chaque outil, le graphe
+67 tests, sans GPU ni réseau : de faux modèles remplacent Ollama. Ils
+couvrent la conversion des fiches, chaque outil, la rédaction du brouillon,
+le graphe
 (chemins urgent, sans question, hors compétence ; accepter, corriger,
 rejeter ; reprise de la validation dans un second processus via SQLite), le
 serveur MCP (en mémoire et sur stdio), l'API HTTP (requêtes et codes

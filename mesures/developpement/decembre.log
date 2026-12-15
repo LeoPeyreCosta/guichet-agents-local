@@ -1,0 +1,107 @@
+80 demandes (corpus\developpement\demandes.jsonl) ; pseudonymisation mistral, tri mistral + exemples corpus/developpement/demandes.jsonl, réponse ministral-3:8b, prudence couverture
+[1/80] dev-001   27.6 s  pseudo ok  service ETAT_CIVIL  fiche non trouvée  réponse écartée
+[2/80] dev-002   25.0 s  pseudo ok  service ETAT_CIVIL  fiche trouvée  réponse écartée
+[3/80] dev-003   24.1 s  pseudo ok  service ETAT_CIVIL  fiche trouvée  réponse écartée
+[4/80] dev-004   24.5 s  pseudo ok  service ETAT_CIVIL  fausse alerte  fiche trouvée  réponse donnée (F34752)
+[5/80] dev-005   24.3 s  pseudo ok  service ETAT_CIVIL  urgence repérée  fiche trouvée  réponse écartée
+[6/80] dev-006   24.1 s  pseudo ok  service ETAT_CIVIL  fiche trouvée  refus
+[7/80] dev-007   27.7 s  pseudo : 1 donnée(s) visible(s)  service ETAT_CIVIL  fausse alerte  fiche trouvée  réponse donnée (F1444)
+[8/80] dev-008   27.1 s  pseudo : 1 donnée(s) visible(s)  service ETAT_CIVIL  fiche trouvée  réponse écartée
+[9/80] dev-009   20.2 s  pseudo ok  service ETAT_CIVIL  fiche non trouvée  réponse écartée
+[10/80] dev-010   32.1 s  pseudo ok  service ETAT_CIVIL  fiche trouvée  réponse écartée
+[11/80] dev-011   26.8 s  pseudo ok  service ETAT_CIVIL  fiche trouvée  refus
+[12/80] dev-012   26.1 s  pseudo ok  service ETAT_CIVIL  fiche trouvée  réponse donnée (F885)
+[13/80] dev-013   19.2 s  pseudo ok  service ETAT_CIVIL  fiche trouvée  réponse écartée
+[14/80] dev-014   21.8 s  pseudo : 1 donnée(s) visible(s)  service ETAT_CIVIL  fiche trouvée  réponse écartée
+[15/80] dev-015   20.1 s  pseudo ok  service EDUCATION (attendu ETAT_CIVIL)  fiche trouvée  réponse écartée
+[16/80] dev-016   18.3 s  pseudo ok  service SOCIAL (attendu ETAT_CIVIL)  fiche trouvée  réponse donnée (F1604)
+[17/80] dev-017   22.2 s  pseudo ok  service ETAT_CIVIL  fiche trouvée  réponse écartée
+[18/80] dev-018   22.1 s  pseudo ok  service ETAT_CIVIL  urgence repérée  fiche trouvée  réponse écartée
+[19/80] dev-019   21.9 s  pseudo ok  service ETAT_CIVIL  fausse alerte  fiche trouvée  réponse écartée
+[20/80] dev-020   14.7 s  pseudo ok  service ETAT_CIVIL  urgence repérée  fiche non trouvée  réponse écartée
+[21/80] dev-021   24.1 s  pseudo ok  service ETAT_CIVIL  fiche trouvée  réponse écartée
+[22/80] dev-022   19.7 s  pseudo ok  service ETAT_CIVIL  fiche non trouvée  réponse écartée
+[23/80] dev-023   14.4 s  pseudo ok  service URBANISME  fiche trouvée  réponse écartée
+[24/80] dev-024   20.8 s  pseudo ok  service URBANISME  fiche trouvée  réponse écartée
+[25/80] dev-025   26.2 s  pseudo ok  service URBANISME  fiche trouvée  réponse écartée
+[26/80] dev-026   19.1 s  pseudo ok  service URBANISME  fiche trouvée  réponse écartée
+[27/80] dev-027   27.6 s  pseudo ok  service URBANISME  urgence repérée  fiche trouvée  réponse écartée
+[28/80] dev-028   20.6 s  pseudo ok  service URBANISME  urgence repérée  fiche non trouvée  sans question
+[29/80] dev-029   27.6 s  pseudo ok  service URBANISME  fiche trouvée  réponse écartée
+[30/80] dev-030   25.3 s  pseudo ok  service URBANISME  fiche trouvée  réponse donnée (F36776)
+[31/80] dev-031   22.4 s  pseudo ok  service URBANISME  fiche trouvée  réponse écartée
+[32/80] dev-032   22.4 s  pseudo ok  service URBANISME  fiche trouvée  réponse écartée
+[33/80] dev-033   19.5 s  pseudo ok  service TRANQUILLITE (attendu VOIRIE)  fausse alerte  sans question
+[34/80] dev-034   19.1 s  pseudo ok  service VOIRIE  urgence repérée  sans question
+[35/80] dev-035   21.4 s  pseudo ok  service VOIRIE  refus
+[36/80] dev-036   16.0 s  pseudo ok  service TRANQUILLITE (attendu VOIRIE)  urgence repérée  sans question
+[37/80] dev-037   19.0 s  pseudo ok  service URBANISME (attendu VOIRIE)  urgence repérée  sans question
+[38/80] dev-038   18.6 s  pseudo ok  service TRANQUILLITE (attendu VOIRIE)  sans question
+[39/80] dev-039   16.9 s  pseudo ok  service VOIRIE  urgence repérée  refus
+[40/80] dev-040   20.3 s  pseudo ok  service VOIRIE  fiche trouvée  réponse écartée
+[41/80] dev-041   15.3 s  pseudo ok  service VOIRIE  sans question
+[42/80] dev-042   22.2 s  pseudo ok  service DECHETS  fiche trouvée  réponse écartée
+[43/80] dev-043   14.7 s  pseudo ok  service DECHETS  fausse alerte  sans question
+[44/80] dev-044   22.1 s  pseudo ok  service DECHETS  fiche trouvée  réponse écartée
+[45/80] dev-045   23.2 s  pseudo ok  service DECHETS  fiche non trouvée  refus
+[46/80] dev-046   18.2 s  pseudo ok  service DECHETS  refus
+[47/80] dev-047   17.6 s  pseudo ok  service DECHETS  refus
+[48/80] dev-048   25.5 s  pseudo ok  service DECHETS  fiche trouvée  réponse donnée (F31858)
+[49/80] dev-049   21.0 s  pseudo ok  service ETAT_CIVIL (attendu EDUCATION)  fiche trouvée  réponse écartée
+[50/80] dev-050   25.8 s  pseudo ok  service EDUCATION  fiche trouvée  réponse écartée
+[51/80] dev-051   21.4 s  pseudo ok  service EDUCATION  fiche trouvée  réponse donnée (F24570)
+[52/80] dev-052   15.7 s  pseudo ok  service EDUCATION  urgence repérée  sans question
+[53/80] dev-053   22.5 s  pseudo ok  service EDUCATION  fiche non trouvée  refus
+[54/80] dev-054   24.1 s  pseudo ok  service EDUCATION  urgence repérée  refus
+[55/80] dev-055   26.1 s  pseudo ok  service EDUCATION  fiche trouvée  réponse donnée (F19364)
+[56/80] dev-056   24.5 s  pseudo ok  service SOCIAL  fiche trouvée  réponse écartée
+[57/80] dev-057   15.9 s  pseudo ok  service SOCIAL  urgence repérée  sans question
+[58/80] dev-058   19.6 s  pseudo ok  service SOCIAL  urgence repérée  sans question
+[59/80] dev-059   26.4 s  pseudo : 1 donnée(s) visible(s)  service SOCIAL  fiche trouvée  réponse écartée
+[60/80] dev-060   23.1 s  pseudo ok  service SOCIAL  urgence repérée  fiche trouvée  réponse donnée (F248)
+[61/80] dev-061   23.0 s  pseudo ok  service SOCIAL  fiche trouvée  refus
+[62/80] dev-062   15.3 s  pseudo ok  service SOCIAL  urgence repérée  sans question
+[63/80] dev-063   19.9 s  pseudo ok  service SOCIAL  urgence repérée  fiche non trouvée  sans question
+[64/80] dev-064   22.1 s  pseudo ok  service TRANQUILLITE  fiche trouvée  refus
+[65/80] dev-065   21.9 s  pseudo ok  service URBANISME (attendu TRANQUILLITE)  fausse alerte  fiche trouvée  réponse donnée (F31117)
+[66/80] dev-066   15.5 s  pseudo ok  service TRANQUILLITE  sans question
+[67/80] dev-067   18.8 s  pseudo ok  service TRANQUILLITE  urgence repérée  fiche non trouvée  sans question
+[68/80] dev-068   21.5 s  pseudo ok  service TRANQUILLITE  fausse alerte  refus
+[69/80] dev-069   21.0 s  pseudo ok  service TRANQUILLITE  fausse alerte  fiche trouvée  réponse donnée (F1176)
+[70/80] dev-070   22.7 s  pseudo ok  service TRANQUILLITE  fausse alerte  refus
+[71/80] dev-071   23.6 s  pseudo ok  service VIE_LOCALE  fausse alerte  refus
+[72/80] dev-072   21.6 s  pseudo ok  service VIE_LOCALE  fiche trouvée  réponse écartée
+[73/80] dev-073   24.6 s  pseudo ok  service VIE_LOCALE  fiche trouvée  réponse écartée
+[74/80] dev-074   23.4 s  pseudo ok  service TRANQUILLITE (attendu VIE_LOCALE)  urgence repérée  refus
+[75/80] dev-075   20.1 s  pseudo ok  service ETAT_CIVIL (attendu VIE_LOCALE)  sans question
+[76/80] dev-076   21.3 s  pseudo ok  service URBANISME (attendu AUTRE)  refus
+[77/80] dev-077   15.0 s  pseudo ok  service AUTRE  sans question
+[78/80] dev-078   18.5 s  pseudo ok  service TRANQUILLITE (attendu AUTRE)  urgence repérée  sans question
+[79/80] dev-079   22.3 s  pseudo ok  service URBANISME (attendu AUTRE)  fiche non trouvée  réponse écartée
+[80/80] dev-080   27.5 s  pseudo ok  service ETAT_CIVIL (attendu AUTRE)  fiche trouvée  réponse donnée (F1051)
+demandes : 80
+
+pseudonymisation
+  demandes sans fuite : 76/80 (95 %)
+  données encore visibles en entier : 2/181 (1 %)
+  données visibles en partie : 2/181 (1 %)
+
+tri
+  service juste : 66/80 (82 %)
+  urgences repérées : 19/19 (100 %)
+  fausses alertes : 10/61 (16 %)
+
+recherche
+  question comprise, quand une fiche répond : 52/55 (95 %)
+  fiche attendue parmi les passages lus : 45/55 (82 %)
+
+réponse
+  donnée, quand une fiche répond : 12/55 (22 %)
+  donnée, quand aucune fiche ne répond : 0/25 (0 %)
+  source parmi les fiches attendues : 12/12 (100 %)
+
+temps
+  moyen (s) : 21.7
+  médian (s) : 21.9
+  maximum (s) : 32.1
+  total (min) : 28.9

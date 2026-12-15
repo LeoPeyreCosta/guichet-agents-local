@@ -15,16 +15,24 @@ exemple.
 
 ## Mise au point (`developpement/`, 80 demandes)
 
-Le tri et la pseudonymisation sont ceux des dépôts publiés, sans réglage :
-leurs chiffres ne changent pas d'une version à l'autre (service juste
-66/80, urgences repérées 15/19, fausses alertes 10/61, demandes sans fuite
-73/80). Seule la question envoyée au RAG a été réglée.
+De v0 à v2, le tri et la pseudonymisation sont ceux des dépôts publiés, sans
+réglage : leurs chiffres ne changent pas d'une version à l'autre (service
+juste 66/80, urgences repérées 15/19, fausses alertes 10/61, demandes sans
+fuite 73/80). Seule la question envoyée au RAG a été réglée.
 
 | Version | Changement | Fiche attendue parmi les passages lus | Réponse donnée, quand une fiche répond | Source de la réponse parmi les fiches attendues | Temps moyen | Décision |
 |---|---|---|---|---|---|---|
 | v0 | première version : « la question administrative, en une phrase » | 39/55 | 7/55 | 6/7 | 17,3 s | référence |
 | v1 | une seule question principale, 25 mots au plus, sans mise en forme, rien d'ajouté ; drapeau « autres questions » (alerte pour l'agent d'accueil) | **44/55** | **11/55** | **11/11** | 16,4 s | **retenue, gelée** |
 | v2 | v1 resserrée : 20 mots au plus, pas de « et », aucune précision inventée | 39/55 | 10/55 | 7/10 | 16,3 s | écartée : des questions trop courtes perdent le contexte |
+| décembre | v1 avec les versions du 15 décembre des trois outils | 45/55 | 12/55 | 12/12 | 21,7 s | **retenue, gelée** |
+
+La version de décembre masque aussi les numéros de dossier de forme libre
+(demandes sans fuite : 76/80 au lieu de 73) et calcule les délais (urgences
+repérées : 19/19 au lieu de 15, mêmes 10 fausses alertes). Ces 80 demandes
+ont servi à régler les deux : ces gains sont flatteurs, le second contrôle
+le montre. Le temps moyen n'est pas comparable à celui du 11 décembre : la
+carte graphique servait aussi à d'autres logiciels.
 
 En v0, les questions faisaient 35 mots en moyenne et en enchaînaient
 souvent plusieurs, avec du gras ; le RAG répondait à tout, et sa prudence
@@ -80,3 +88,44 @@ de bout en bout, 45 demandent une intervention de l'agent d'accueil, 3
 n'ont rien à corriger mais une donnée personnelle a été lue par les
 modèles (`guichet bilan controle/resultats.jsonl --relecture
 controle/relecture.csv`).
+
+## Second contrôle (`controle-2/`, 60 demandes)
+
+Versé avant d'être mesuré (commit `0c9f250`), passé **une seule fois** par
+version, le 15 décembre, l'une après l'autre :
+
+- `precedente` : la version publiée le 11 décembre, avec les trois outils
+  dans leur version d'alors ;
+- `decembre` : la même chaîne (commit `d616c47`) avec les versions du 15
+  décembre (tri `9c4da47`, pseudonymisation `22485d9`, RAG `9ca62ea`).
+
+| Mesure | Précédente | Décembre |
+|---|---|---|
+| demandes sans donnée personnelle visible | 43/60 | **50/60** |
+| données encore visibles en entier / en partie | 16 / 1 sur 131 | **9 / 1** sur 131 |
+| service juste | 56/60 | 56/60 |
+| urgences repérées / fausses alertes | 12/14 / 6 sur 46 | 12/14 / 6 sur 46 |
+| question comprise, quand une fiche répond | 38/42 | 38/42 |
+| fiche attendue parmi les passages lus | 34/42 | **36/42** |
+| réponse gardée, quand une fiche répond / quand aucune ne répond | 7/42 / 0/18 | 5/42 / 0/18 |
+| source de la réponse parmi les fiches attendues | 7/7 | 5/5 |
+| brouillons justes / à compléter / faux | 9 / 48 / 3 | 9 / 49 / 2 |
+| demande entière juste de bout en bout | 5/60 | 6/60 |
+| temps par demande : moyen, médian, maximum | 21,1 s, 21,6 s, 27,6 s | 21,1 s, 20,9 s, 32,9 s |
+
+Fichiers : `resultats-*.jsonl`, `mesure-*.log`, `relecture-*.csv` dans
+[`controle-2/`](controle-2/).
+
+La relecture a été faite par un agent d'IA distinct, fiche à l'appui, sans
+accès au code ni aux résultats. Les brouillons des deux versions étaient
+mêlés au hasard et un brouillon identique dans les deux n'a été jugé qu'une
+fois : 69 brouillons différents pour 120. Verdicts discutables, laissés tels
+quels : c2-060 (version précédente, « née en France » pour « née
+Française », compté faux) ; c2-011, c2-016 et c2-054, simples transmissions
+au bon service, comptées à compléter parce que l'habitant demandait plus.
+
+Trois corrections ont suivi cette mesure, sans nouvelle mesure : la question
+comprise est écrite dans le brouillon avant la réponse, un message sans
+question comprise (un remerciement) n'est plus déclaré hors compétence, et les versions suivantes
+des outils masquent les codes de permis au département écrit sur deux
+chiffres et lisent « mardi 15 » sans le mois.
