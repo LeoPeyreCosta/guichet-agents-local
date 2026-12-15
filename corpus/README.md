@@ -24,6 +24,7 @@ sont cités dans leur rôle générique.
 |---|---|
 | `developpement/demandes.jsonl` | mise au point de la chaîne ; sert aussi d'exemples déjà triés à l'étape de tri |
 | `controle/demandes.jsonl` | versé **avant** tout réglage de la chaîne, mesuré une seule fois, code gelé |
+| `controle-2/demandes.jsonl` | 60 demandes, versé après les changements de décembre (délais calculés, numéros de dossier, recherche), **avant** d'être mesuré |
 
 Les deux jeux ont été écrits à l'aveugle, chacun par un agent d'IA
 distinct, lancé avant l'écriture de la chaîne, avec l'interdiction de lire
@@ -34,6 +35,13 @@ attendu, aucune sur le service, l'urgence, les fiches ou les données) ;
 celles de la mise au point ont été relues avant d'être versées (un prénom
 ajouté aux données à masquer). Ces demandes sont plus propres que de vrais
 messages d'usagers.
+
+Le second contrôle suit la même règle : écrit par un agent qui n'a lu ni le
+code, ni les mesures, ni le premier contrôle, puis relu par un autre, qui a
+refait chaque calcul de délai et cherché une réponse dans les 336 fiches
+pour chaque demande annotée sans fiche (20 demandes retouchées, aucun
+service changé). Il contient 42 demandes avec fiche et 18 sans, et 14 urgences
+dont 6 par délai.
 
 ### Format
 
